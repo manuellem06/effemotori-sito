@@ -1,0 +1,18 @@
+# copia grezza del vecchio blog (serve solo per l'importazione iniziale)
+raw/
+node_modules/
+.netlify/
+.claude/
+
+# pagine generate: le crea Netlify a ogni pubblicazione (node tools/genera-sito.js)
+sito/articolo/
+sito/sport/
+sito/data/
+sito/index.html
+sito/archivio.html
+sito/chi-siamo.html
+sito/trasmissione.html
+sito/video.html
+sito/contatti.html
+sito/sitemap.xml
+sito/robots.txt

@@ -1,0 +1,21 @@
+[build]
+  publish = "sito"
+  # a ogni pubblicazione Netlify rigenera tutte le pagine dalle notizie in contenuti/
+  command = "node tools/genera-sito.js"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Intestazioni di sicurezza per tutte le pagine del sito
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Da dove la pagina può caricare risorse: solo dal sito stesso, più
+    # video e copertine di YouTube.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.bp.blogspot.com https://blogger.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://youtube.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    # Nessun altro sito può mostrare il nostro dentro un riquadro (contro i siti truffa)
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
