@@ -3,8 +3,9 @@ backend:
   name: github
   repo: manuellem06/effemotori-sito
   branch: main
-  # accesso con GitHub tramite Netlify (Project configuration > Access & security > OAuth)
-  base_url: https://api.netlify.com
+  # accesso con GitHub tramite il Worker Cloudflare sveltia-cms-auth
+  # (variabili GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_DOMAINS impostate su Cloudflare)
+  base_url: https://sveltia-cms-auth.manuelangileri06.workers.dev
   commit_messages:
     create: "Nuova notizia: {{slug}}"
     update: "Modifica notizia: {{slug}}"
