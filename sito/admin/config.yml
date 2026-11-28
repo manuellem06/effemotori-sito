@@ -13,8 +13,8 @@ backend:
     deleteMedia: "Foto eliminata: {{path}}"
 
 locale: it
-site_url: https://effemotori.netlify.app
-display_url: https://effemotori.netlify.app
+site_url: https://effemotori.net
+display_url: https://effemotori.net
 logo_url: /img/logo-effemotori.png
 
 media_folder: sito/img/notizie

@@ -1,6 +1,6 @@
 # Come pubblicare una notizia su Effemotori
 
-1. Apri **https://effemotori.netlify.app/admin** (salvalo tra i preferiti o sulla schermata del telefono).
+1. Apri **https://effemotori.net/admin** (salvalo tra i preferiti o sulla schermata del telefono).
 2. Premi **"Accedi con GitHub"** e accedi con il tuo account GitHub (solo la prima volta).
 3. Premi **Notizie → Nuova notizia**.
 4. Compila:
