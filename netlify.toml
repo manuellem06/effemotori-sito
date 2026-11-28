@@ -10,9 +10,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Da dove la pagina può caricare risorse: solo dal sito stesso, più
-    # video e copertine di YouTube.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.bp.blogspot.com https://blogger.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://youtube.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    # Le regole su cosa possono caricare le pagine (Content-Security-Policy) sono dentro ogni pagina
+    # del sito (tools/genera-sito.js), così il pannello /admin può avere le sue.
     # Nessun altro sito può mostrare il nostro dentro un riquadro (contro i siti truffa)
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"

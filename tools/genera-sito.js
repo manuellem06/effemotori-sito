@@ -2,13 +2,17 @@
 // Uso: node tools/genera-sito.js
 const fs = require('fs');
 const path = require('path');
-const { SEZIONI } = require('./sport');
+const { SEZIONI, classifica } = require('./sport');
+const notizie = require('./notizie');
 
 const ROOT = path.join(__dirname, '..');
 const C = path.join(ROOT, 'contenuti');
 const OUT = path.join(ROOT, 'sito');
 const cfg = JSON.parse(fs.readFileSync(path.join(C, 'config.json'), 'utf8'));
+// archivio importato dal vecchio blog + notizie scritte dal pannello /admin
+const NUOVE = notizie.carica(C, classifica);
 const indice = JSON.parse(fs.readFileSync(path.join(C, 'indice.json'), 'utf8'))
+  .concat(NUOVE.voci)
   .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
 
 const SPORT_ALL = SEZIONI;
@@ -42,6 +46,7 @@ function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutt
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.bp.blogspot.com https://blogger.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://youtube.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(descrizione || cfg.sottotitolo)}">
 <meta property="og:type" content="${tipo}">
@@ -385,6 +390,7 @@ function video() {
 // ---------- ARTICOLO ----------
 const cacheAnni = {};
 const contenuto = a => {
+  if (NUOVE.html[a.id] !== undefined) return NUOVE.html[a.id];
   const anno = a.d.slice(0, 4);
   if (!cacheAnni[anno]) cacheAnni[anno] = JSON.parse(fs.readFileSync(path.join(C, 'articoli', `${anno}.json`), 'utf8'));
   return cacheAnni[anno][a.id] || '';

@@ -60,3 +60,9 @@ Poi `node tools/genera-sito.js`. Senza immagini la griglia non compare.
   cambiatelo lì e rigenerate: si aggiornano link canonici, anteprime social, sitemap.xml e robots.txt.
 - Dopo la pubblicazione: registrare il sito su Google Search Console e inviare `/sitemap.xml`.
 - Il carattere Saira è salvato in `sito/fonts/` (nessuna richiesta a Google Fonts).
+
+## Pannello notizie (/admin)
+- Pannello Sveltia CMS in `sito/admin/` (configurazione: `sito/admin/config.yml`).
+- Ogni notizia è un file in `contenuti/notizie/*.md`, le foto vanno in `sito/img/notizie/`.
+- A ogni salvataggio il pannello aggiorna GitHub e Netlify rigenera il sito (1–2 minuti).
+- Guida per chi scrive le notizie: `GUIDA-PANNELLO.md`.

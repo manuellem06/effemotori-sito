@@ -1,0 +1,61 @@
+# Pannello per pubblicare le notizie (Sveltia CMS)
+backend:
+  name: github
+  repo: manuellem06/effemotori-sito
+  branch: main
+  # accesso con GitHub tramite Netlify (Project configuration > Access & security > OAuth)
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: "Nuova notizia: {{slug}}"
+    update: "Modifica notizia: {{slug}}"
+    delete: "Notizia eliminata: {{slug}}"
+    uploadMedia: "Foto caricata: {{path}}"
+    deleteMedia: "Foto eliminata: {{path}}"
+
+locale: it
+site_url: https://effemotori.netlify.app
+display_url: https://effemotori.netlify.app
+logo_url: /img/logo-effemotori.png
+
+media_folder: sito/img/notizie
+public_folder: /img/notizie
+
+collections:
+  - name: notizie
+    label: Notizie
+    label_singular: Notizia
+    description: Le notizie scritte qui compaiono sul sito in 1-2 minuti, in home e nella sezione dello sport.
+    folder: contenuti/notizie
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{data}} · {{titolo}}"
+    sortable_fields: [data, titolo]
+    fields:
+      - { name: titolo, label: Titolo, widget: string }
+      - { name: data, label: Data, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}" }
+      - name: sport
+        label: Sport
+        widget: select
+        options:
+          - { label: "Rally", value: "rally" }
+          - { label: "Auto storiche", value: "storiche" }
+          - { label: "Velocità in salita", value: "salita" }
+          - { label: "Formula Driver & Slalom", value: "formula-driver" }
+          - { label: "Velocità in pista", value: "pista" }
+          - { label: "Moto in pista", value: "moto-pista" }
+          - { label: "Kart", value: "kart" }
+          - { label: "Enduro", value: "enduro" }
+          - { label: "Trial", value: "trial" }
+          - { label: "Motocross", value: "motocross" }
+          - { label: "Speedway & Flat Track", value: "speedway" }
+          - { label: "Cross Country & Baja", value: "offroad" }
+          - { label: "Eventi e raduni", value: "eventi" }
+          - { label: "Effemotori in TV", value: "tv" }
+          - { label: "Altri motori", value: "altro" }
+      - { name: copertina, label: Foto di copertina, widget: image, required: false, hint: "La foto grande in cima alla notizia e nelle anteprime" }
+      - { name: foto, label: Altre foto, widget: list, field: { name: immagine, label: Foto, widget: image }, required: false, hint: "Compaiono in fondo alla notizia" }
+      - { name: body, label: Testo, widget: markdown, buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [image] }
+      - { name: pubblicata, label: Pubblicata, widget: boolean, default: true, hint: "Togli la spunta per nasconderla dal sito senza cancellarla" }
