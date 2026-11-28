@@ -26,7 +26,9 @@ const nomeSport = id => (SPORT_ALL.find(s => s.id === id) || { nome: 'Motorsport
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const dataIt = d => `${+d.slice(8, 10)} ${MESI[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
-const write = (rel, html) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); };
+// indirizzi senza .html (Cloudflare Pages li toglie con un redirect)
+const senzaHtml = t => t.replace(/(?<=["'(>=]|effemotori\.net)(\/(?:articolo|sport)\/[^"'\s<>()?#]+?|\/(?:chi-siamo|video|archivio|contatti|trasmissione))\.html(?=["'\s<>()?#]|$)/g, '$1');
+const write = (rel, html) => { if (/\.(html|xml)$/.test(rel)) html = senzaHtml(html); const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html); };
 
 // ---------- icone social ----------
 const ICON = {

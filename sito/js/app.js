@@ -34,7 +34,7 @@ if (lista) {
   // filtri dall'indirizzo, es. archivio.html?q=merli
   const params = new URLSearchParams(location.search);
 
-  const card = a => `<a class="card" href="/articolo/${a.id}.html">
+  const card = a => `<a class="card" href="/articolo/${a.id}">
     <div class="card-img"><img src="${esc(a.img || '/img/logo-effemotori-telefriuli.jpg')}" alt="" loading="lazy"><span class="badge s-${a.s}">${esc(NOMI[a.s] || '')}</span></div>
     <div class="card-body"><div class="meta"><time>${dataIt(a.d)}</time>${a.m ? `<span class="lettura">${a.m} min</span>` : ''}</div><h3>${esc(a.t)}</h3><p>${esc(a.x)}</p></div></a>`;
 

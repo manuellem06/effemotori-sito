@@ -11,7 +11,8 @@ if (H['Content-Security-Policy']) H['Content-Security-Policy'] = H['Content-Secu
 http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(R, path.normalize(p));
+  let f = path.join(R, path.normalize(p));
+  if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html'; // indirizzi senza .html, come su Cloudflare
   if (!f.startsWith(R) || !fs.existsSync(f)) { r.writeHead(404); return r.end('404'); }
   r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream', ...H });
   fs.createReadStream(f).pipe(r);
