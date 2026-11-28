@@ -17,6 +17,11 @@ site_url: https://effemotori.net
 display_url: https://effemotori.net
 logo_url: /img/logo-effemotori.png
 
+# niente foto di esempio da internet: solo foto caricate da voi
+media_libraries:
+  stock_assets:
+    providers: []
+
 media_folder: sito/img/notizie
 public_folder: /img/notizie
 
@@ -26,6 +31,7 @@ collections:
     label_singular: Notizia
     description: Le notizie scritte qui compaiono sul sito in 1-2 minuti, in home e nella sezione dello sport.
     folder: contenuti/notizie
+    identifier_field: titolo
     create: true
     delete: true
     extension: md
