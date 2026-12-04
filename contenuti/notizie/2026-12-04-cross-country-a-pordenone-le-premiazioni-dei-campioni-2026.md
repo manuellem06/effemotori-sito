@@ -2,7 +2,7 @@
 titolo: Cross Country, a Pordenone le premiazioni dei campioni 2026
 data: 2026-12-04
 sport: offroad
-copertina: ''
+copertina: /img/notizie/premiazioni-cross-country-2026.webp
 foto: []
 ora: 2026-12-04T16:44:00.000Z
 pubblicata: true
