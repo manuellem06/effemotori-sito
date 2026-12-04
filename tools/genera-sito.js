@@ -204,12 +204,13 @@ async function caricaYoutube() {
 
 // Linea del tempo della trasmissione (foto in sito/img/storia/)
 const TAPPE = [
-  { anno: '2012', foto: '/img/storia/2012.webp', titolo: 'Gli inizi in studio', testo: 'Marco Angileri in studio a Telefriuli, con il primo logo di EffeMotori e il blog effemotori.blogspot.com in sovrimpressione.' },
-  { anno: '2017', foto: '/img/storia/2017.webp', titolo: 'Nuova grafica', testo: 'Arriva il nuovo logo con l’ingranaggio arancione e lo studio virtuale dedicato a due e quattro ruote.' },
-  { anno: '2025', foto: '/img/storia/2025.webp', titolo: 'Telefriuli HD', testo: 'Lo studio di oggi, in alta definizione, con il logo attuale e le immagini delle gare sui ledwall.' },
+  { anno: '2012', logo: '/img/storia/loghi/logo-2012.webp', foto: '/img/storia/2012.webp', titolo: 'Gli inizi in studio', testo: 'Marco Angileri in studio a Telefriuli, con il primo logo di EffeMotori e il blog effemotori.blogspot.com in sovrimpressione.' },
+  { anno: '2017', logo: '/img/storia/loghi/logo-2017.webp', foto: '/img/storia/2017.webp', titolo: 'Nuova grafica', testo: 'Arriva il nuovo logo con l’ingranaggio arancione e lo studio virtuale dedicato a due e quattro ruote.' },
+  { anno: '2025', logo: '/img/storia/loghi/logo-2025.webp', foto: '/img/storia/2025.webp', titolo: 'Telefriuli HD', testo: 'Lo studio di oggi, in alta definizione, con il logo attuale e le immagini delle gare sui ledwall.' },
 ];
 const lineaTempo = () => `<div class="timeline">${TAPPE.map(t => `
   <figure class="tappa">
+    ${t.logo ? `<img class="tappa-logo" src="${t.logo}" alt="Logo EffeMotori ${t.anno}" loading="lazy">` : ''}
     <button class="tappa-img" aria-label="Ingrandisci la foto del ${t.anno}"><img src="${t.foto}" alt="EffeMotori su Telefriuli nel ${t.anno}" loading="lazy"></button>
     <figcaption><span class="tappa-anno">${t.anno}</span><b>${t.titolo}</b><span>${t.testo}</span></figcaption>
   </figure>`).join('')}</div>`;

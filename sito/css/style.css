@@ -618,3 +618,6 @@ body.scrolled .sport-strip a{padding-block:6px}
   .slide-txt{max-width:calc(44vw - var(--sl-ml) - 32px)}
   .slide-txt h1{font-size:clamp(26px,2.75vw,42px)}
 }
+/* linea del tempo: logo dell'epoca, piccolo, sopra la foto */
+.tappa-logo{display:block;height:46px;width:auto;max-width:100%;margin:0 0 12px;object-fit:contain;object-position:left center}
+@media (max-width:860px){.tappa-logo{height:40px}}
