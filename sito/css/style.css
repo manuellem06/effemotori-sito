@@ -608,3 +608,13 @@ body.scrolled .sport-strip a{padding-block:6px}
   .slide-txt{max-width:calc(38vw - max(20px, calc((100vw - var(--maxw)) / 2 + 20px)) - 36px)}
 }
 @media (min-width:861px){.slide{height:auto;min-height:clamp(380px,38vw,600px)}}
+/* slider: testo più a sinistra, così nei titoli stanno più lettere per riga */
+@media (min-width:861px){
+  .slide{--sl-ml:max(20px, calc((100vw - var(--maxw)) / 2 - 30px))}
+  .slide-txt{margin-left:var(--sl-ml);max-width:calc(38vw - var(--sl-ml) - 32px)}
+}
+@media (min-width:861px){
+  .sl-img{max-width:56%}
+  .slide-txt{max-width:calc(44vw - var(--sl-ml) - 32px)}
+  .slide-txt h1{font-size:clamp(26px,2.75vw,42px)}
+}
