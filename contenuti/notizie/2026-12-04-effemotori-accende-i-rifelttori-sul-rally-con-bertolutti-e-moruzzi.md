@@ -1,5 +1,5 @@
 ---
-titolo: Effemotori accende i rifelttori sul rally con Bertolutti e Moruzzi.
+titolo: Effemotori accende i riflettori sul rally con Bertolutti e Moruzzi.
 data: 2026-12-04
 sport: rally
 copertina: /img/notizie/20261203_135203.webp
