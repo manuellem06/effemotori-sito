@@ -85,7 +85,8 @@ function carica(cartellaContenuti, classifica) {
     const piano = corpo.replace(/!\[[^\]]*\]\([^)]+\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
     const sport = d.sport || (classifica ? classifica(titolo, piano).s : 'altro');
     const id = 'n-' + nome.replace(/\.md$/, '');
-    voci.push({ id, t: titolo, d: data, s: sport, g: [sport], img: copertina, x: piano.slice(0, 180).replace(/\s\S*$/, '') + (piano.length > 180 ? '…' : '') });
+    const ora = Date.parse(d.ora) || 0; // ora di pubblicazione salvata dal pannello
+    voci.push({ id, t: titolo, d: data, o: ora, s: sport, g: [sport], img: copertina, x: piano.slice(0, 180).replace(/\s\S*$/, '') + (piano.length > 180 ? '…' : '') });
     html[id] = contenuto;
   }
   return { voci, html };

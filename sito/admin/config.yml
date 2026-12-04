@@ -76,4 +76,6 @@ collections:
       - { name: copertina, label: Foto di copertina, widget: image, required: false, hint: "La foto grande in cima alla notizia e nelle anteprime" }
       - { name: foto, label: Altre foto, widget: list, field: { name: immagine, label: Foto, widget: image }, required: false, hint: "Compaiono in fondo alla notizia" }
       - { name: body, label: Testo, widget: markdown, buttons: [bold, italic, link, heading-three, bulleted-list], editor_components: [image] }
+      # ora di pubblicazione, invisibile: a parità di data mette prima la notizia più recente
+      - { name: ora, label: Ora di pubblicazione, widget: hidden, default: "{{datetime}}" }
       - { name: pubblicata, label: Pubblicata, widget: boolean, default: true, hint: "Togli la spunta per nasconderla dal sito senza cancellarla" }

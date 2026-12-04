@@ -1,6 +1,7 @@
 ---
 titolo: Fiorile, lo skipper si diverte al 16° Rally Show Santa Domenica
 data: 2026-11-28
+ora: 2026-11-28T11:42:32.000Z
 sport: rally
 copertina: /img/notizie/Fiorile-Giatti, Rally Show Santa Domenica 2026.jpeg
 foto: []
