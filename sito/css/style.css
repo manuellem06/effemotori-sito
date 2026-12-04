@@ -592,3 +592,10 @@ body.scrolled .sport-strip a{padding-block:6px}
 @media (max-width:860px){
   .sl-img{aspect-ratio:3/2;height:auto;object-fit:contain;background:var(--ink);-webkit-mask-image:none;mask-image:none}
 }
+/* slider: foto più a destra e sfumatura corta, così la foto resta quasi tutta visibile */
+@media (min-width:861px){
+  .sl-img{max-width:62%;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 50px,#000 140px);
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 50px,#000 140px)}
+  .slide-txt{max-width:min(520px,36vw)}
+}
