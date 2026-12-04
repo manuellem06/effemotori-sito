@@ -232,7 +232,10 @@ const dal2025 = () => `<div class="oggi">
     <p>EffeMotori realizza inoltre aftermovie e reportage direttamente dalle competizioni, raccontando gare, paddock e protagonisti attraverso immagini e riprese video. Dai campionati internazionali agli appuntamenti del motorsport nazionale e locale, con contenuti pensati per trasmettere le emozioni delle corse anche a chi le segue attraverso il web.</p>
     <p>Alcuni contenuti hanno raggiunto numeri importanti: il reel dedicato a Marco Lucchinelli ha superato i <b>2 milioni di visualizzazioni</b>, contribuendo a portare il racconto di EffeMotori a un pubblico sempre più ampio.</p>
   </div>
-  <div class="collage">${OGGI.map(c => `<a class="cl ${c.cls}" href="${c.link}" target="_blank" rel="noopener"><img src="${c.img}" alt="${esc(c.titolo)}" loading="lazy"><span class="cl-tag">${c.tipo}</span><span class="cl-info"><b>${esc(c.titolo)}</b><em>${c.dato}</em></span></a>`).join('')}</div>
+  <div class="oggi-media">
+    <img class="oggi-foto" src="/img/storia/studio-ospiti.webp" alt="Marco Angileri con gli ospiti nello studio di EffeMotori a Telefriuli" width="1170" height="792" loading="lazy">
+    <div class="collage">${OGGI.map(c => `<a class="cl ${c.cls}" href="${c.link}" target="_blank" rel="noopener"><img src="${c.img}" alt="${esc(c.titolo)}" loading="lazy"><span class="cl-tag">${c.tipo}</span><span class="cl-info"><b>${esc(c.titolo)}</b><em>${c.dato}</em></span></a>`).join('')}</div>
+  </div>
 </div>`;
 
 // Riquadro "Hai un evento da promuovere?" (testo della redazione)

@@ -621,3 +621,6 @@ body.scrolled .sport-strip a{padding-block:6px}
 /* linea del tempo: logo dell'epoca, piccolo, sopra la foto */
 .tappa-logo{display:block;height:46px;width:auto;max-width:100%;margin:0 0 12px;object-fit:contain;object-position:left center}
 @media (max-width:860px){.tappa-logo{height:40px}}
+/* "Dal 2025 a oggi": foto dello studio sopra il collage dei video */
+.oggi-media{min-width:0;display:flex;flex-direction:column;gap:10px}
+.oggi-foto{display:block;width:100%;height:auto;border-radius:var(--r);background:#111}
