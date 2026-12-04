@@ -59,17 +59,17 @@ collections:
         widget: select
         options:
           - { label: "Rally", value: "rally" }
-          - { label: "Auto storiche", value: "storiche" }
-          - { label: "Velocità in salita", value: "salita" }
-          - { label: "Formula Driver & Slalom", value: "formula-driver" }
-          - { label: "Velocità in pista", value: "pista" }
-          - { label: "Moto in pista", value: "moto-pista" }
-          - { label: "Kart", value: "kart" }
           - { label: "Enduro", value: "enduro" }
-          - { label: "Trial", value: "trial" }
+          - { label: "Velocità in salita", value: "salita" }
+          - { label: "Velocità in pista", value: "pista" }
           - { label: "Motocross", value: "motocross" }
-          - { label: "Speedway & Flat Track", value: "speedway" }
           - { label: "Cross Country & Baja", value: "offroad" }
+          - { label: "Speedway & Flat Track", value: "speedway" }
+          - { label: "Kart", value: "kart" }
+          - { label: "Formula Driver & Slalom", value: "formula-driver" }
+          - { label: "Moto in pista", value: "moto-pista" }
+          - { label: "Trial", value: "trial" }
+          - { label: "Auto storiche", value: "storiche" }
           - { label: "Eventi e raduni", value: "eventi" }
           - { label: "Effemotori in TV", value: "tv" }
           - { label: "Altri motori", value: "altro" }

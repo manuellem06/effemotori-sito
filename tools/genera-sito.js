@@ -20,7 +20,9 @@ const indice = JSON.parse(fs.readFileSync(path.join(C, 'indice.json'), 'utf8'))
   .concat(NUOVE.voci)
   .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
 
-const SPORT_ALL = SEZIONI;
+// ordine delle sezioni nella barra degli sport e nel piè di pagina
+const ORDINE = ['rally', 'enduro', 'salita', 'pista', 'motocross', 'offroad', 'speedway', 'kart', 'formula-driver', 'moto-pista', 'trial', 'storiche', 'eventi', 'tv', 'altro'];
+const SPORT_ALL = [...SEZIONI].sort((x, y) => (ORDINE.indexOf(x.id) + 1 || 99) - (ORDINE.indexOf(y.id) + 1 || 99));
 const GRUPPI = [
   { nome: 'Auto', ids: ['rally', 'storiche', 'salita', 'pista', 'formula-driver', 'kart', 'offroad'] },
   { nome: 'Moto', ids: ['enduro', 'trial', 'motocross', 'speedway', 'moto-pista'] },
