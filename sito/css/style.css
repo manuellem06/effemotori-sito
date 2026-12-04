@@ -599,3 +599,12 @@ body.scrolled .sport-strip a{padding-block:6px}
     mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 50px,#000 140px)}
   .slide-txt{max-width:min(520px,36vw)}
 }
+/* slider: bordo sinistro della foto leggermente inclinato, sfumatura un po' più ampia,
+   testo che si ferma prima della foto (la foto occupa al massimo il 62% a destra) */
+@media (min-width:861px){
+  .sl-img{clip-path:polygon(5% 0,100% 0,100% 100%,0 100%);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 75px,#000 190px);
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 75px,#000 190px)}
+  .slide-txt{max-width:calc(38vw - max(20px, calc((100vw - var(--maxw)) / 2 + 20px)) - 36px)}
+}
+@media (min-width:861px){.slide{height:auto;min-height:clamp(380px,38vw,600px)}}
