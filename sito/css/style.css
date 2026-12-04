@@ -567,3 +567,5 @@ body.scrolled .sport-strip a{padding-block:6px}
 .cbox .orari{list-style:none;padding:0}
 /* contatti: la mail subito sotto il testo, senza spazio vuoto */
 .contatti3 .btn.mail{margin-top:0}
+/* home: storia senza riquadro promo, testo a tutta larghezza */
+.storia-home{grid-template-columns:1fr}

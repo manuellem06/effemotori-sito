@@ -325,7 +325,6 @@ ${bandaTv()}
     ${sezioneTitolo('La nostra storia', '/chi-siamo.html', 'Scopri di più')}
     <p>EffeMotori nasce su Telefriuli come trasmissione dedicata ai motori e al motorsport del Friuli Venezia Giulia. Già nel 2011 andava in onda ogni settimana, seguita da un pubblico fedele. In tutti questi anni ha raccontato gare, piloti, team e protagonisti delle due e quattro ruote. Con la conduzione di Marco Angileri è diventata un punto di riferimento per gli appassionati della regione. Oggi continua in TV e cresce sul web e sui social.</p>
   </div>
-  ${boxPromo()}
   <div class="storia-tl">${lineaTempo()}${dal2025()}</div>
 </section>
 
