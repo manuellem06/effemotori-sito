@@ -16,9 +16,23 @@ const V_CSS = versione('css/style.css'), V_JS = versione('js/app.js');
 const cfg = JSON.parse(fs.readFileSync(path.join(C, 'config.json'), 'utf8'));
 // archivio importato dal vecchio blog + notizie scritte dal pannello /admin
 const NUOVE = notizie.carica(C, classifica);
+// a parità di data, la notizia pubblicata dal pannello più tardi va prima:
+// l'ora di pubblicazione è quella in cui il file della notizia è stato creato su GitHub
+const oraPubblicazione = (() => {
+  const ore = {};
+  try {
+    const log = require('child_process').execSync('git -c core.quotepath=false log --diff-filter=A --format=@%ct --name-only -- contenuti/notizie', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    let t = 0;
+    for (const r of log.split(/\r?\n/)) {
+      if (r.startsWith('@')) t = +r.slice(1);
+      else if (r.endsWith('.md')) { const id = 'n-' + path.basename(r, '.md'); if (!(id in ore)) ore[id] = t; }
+    }
+  } catch { /* senza git: resta l'ordine per data */ }
+  return id => ore[id] || (id.startsWith('n-') ? 9e9 : 0);
+})();
 const indice = JSON.parse(fs.readFileSync(path.join(C, 'indice.json'), 'utf8'))
   .concat(NUOVE.voci)
-  .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+  .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : oraPubblicazione(b.id) - oraPubblicazione(a.id)));
 
 // ordine delle sezioni nella barra degli sport e nel piè di pagina
 const ORDINE = ['rally', 'enduro', 'salita', 'pista', 'motocross', 'offroad', 'speedway', 'kart', 'formula-driver', 'moto-pista', 'trial', 'storiche', 'eventi', 'tv', 'altro'];
