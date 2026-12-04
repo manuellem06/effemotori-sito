@@ -374,7 +374,6 @@ function trasmissione() {
 </section>
 <section class="wrap sec timeline-sec">${lineaTempo()}${dal2025()}</section>
 ${bandaTv(true)}
-<section class="wrap sec">${boxPromo()}</section>
 ${bloccoSocial()}` + footer();
 }
 

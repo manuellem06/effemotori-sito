@@ -565,3 +565,5 @@ body.scrolled .sport-strip a{padding-block:6px}
 .cbox.dark .orari small{white-space:nowrap;min-width:84px}
 .contatti3 .cbox h3{font-size:23px}
 .cbox .orari{list-style:none;padding:0}
+/* contatti: la mail subito sotto il testo, senza spazio vuoto */
+.contatti3 .btn.mail{margin-top:0}
