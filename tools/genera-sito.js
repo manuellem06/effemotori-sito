@@ -204,9 +204,9 @@ async function caricaYoutube() {
 
 // Linea del tempo della trasmissione (foto in sito/img/storia/)
 const TAPPE = [
-  { anno: '2012', logo: '/img/storia/loghi/logo-2012.webp', foto: '/img/storia/2012.webp', titolo: 'Gli inizi in studio', testo: 'Marco Angileri in studio a Telefriuli, con il primo logo di EffeMotori e il blog effemotori.blogspot.com in sovrimpressione.' },
-  { anno: '2017', logo: '/img/storia/loghi/logo-2017.webp', foto: '/img/storia/2017.webp', titolo: 'Nuova grafica', testo: 'Arriva il nuovo logo con l’ingranaggio arancione e lo studio virtuale dedicato a due e quattro ruote.' },
-  { anno: '2025', logo: '/img/storia/loghi/logo-2025.webp', foto: '/img/storia/2025.webp', titolo: 'Telefriuli HD', testo: 'Lo studio di oggi, in alta definizione, con il logo attuale e le immagini delle gare sui ledwall.' },
+  { anno: '2012', logo: '/img/storia/loghi/logo-2012.webp', foto: '/img/storia/2012.webp', titolo: 'Gli inizi in studio', testo: 'EffeMotori nasce negli studi di Telefriuli con Marco Angileri, dalla passione per il mondo dei motori e dalla volontà di raccontarne protagonisti, competizioni e retroscena. Accanto alla trasmissione televisiva prende vita anche il blog, uno spazio dedicato alle notizie e agli approfondimenti sul mondo delle due e quattro ruote.' },
+  { anno: '2017', logo: '/img/storia/loghi/logo-2017.webp', foto: '/img/storia/2017.webp', titolo: 'Cresce il racconto', testo: 'Il progetto si consolida all’interno di Telefriuli. La trasmissione diventa uno spazio di approfondimento sul motorsport, con interviste, ospiti, notizie e racconti delle principali competizioni. Il rapporto diretto con piloti, team e protagonisti del settore diventa sempre più centrale.' },
+  { anno: '2025', logo: '/img/storia/loghi/logo-2025.webp', foto: '/img/storia/2025.webp', titolo: 'Telefriuli HD', testo: 'Con Telefriuli HD, EffeMotori prosegue il proprio percorso televisivo, continuando a raccontare il motorsport attraverso le voci dei suoi protagonisti e le immagini delle competizioni. Parallelamente, il progetto amplia la propria presenza sul digitale, investendo nella produzione video e nei contenuti per il web.' },
 ];
 const lineaTempo = () => `<div class="timeline">${TAPPE.map(t => `
   <figure class="tappa">
@@ -218,7 +218,7 @@ const lineaTempo = () => `<div class="timeline">${TAPPE.map(t => `
 // "Dal 2025 a oggi": collage dei contenuti social e YouTube
 const OGGI = [
   { cls: 'c-yt1', img: '/img/storia/yt-corso-marche-38.webp', tipo: 'Documentario', titolo: 'Corso Marche 38 – Direzione Safari', dato: '19 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=ingj4BPuL6o' },
-  { cls: 'c-yt2', img: '/img/storia/yt-lucchinelli.webp', tipo: 'Intervista', titolo: 'Marco Lucchinelli – Una vita di corsa', dato: '65 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=m4H2WDW5qmE' },
+  { cls: 'c-yt2', img: '/img/storia/yt-lucchinelli.webp', tipo: 'Intervista', titolo: 'Marco Lucchinelli – Una vita di corsa', dato: 'Oltre 2 milioni di visualizzazioni', link: 'https://www.youtube.com/watch?v=m4H2WDW5qmE' },
   { cls: 'c-r1', img: '/img/storia/reel-biasion.webp', tipo: 'Reel', titolo: 'Miki Biasion, campione del mondo rally 1988-89', dato: '216.172 visualizzazioni', link: cfg.social.instagram.url },
   { cls: 'c-r2', img: '/img/storia/reel-speedway.webp', tipo: 'Reel', titolo: 'Speedway a Terenzano', dato: '91.552 visualizzazioni', link: cfg.social.instagram.url },
 ];
@@ -226,8 +226,11 @@ const dal2025 = () => `<div class="oggi">
   <div class="oggi-txt">
     <span class="tappa-anno">Dal 2025 a oggi</span>
     <h3>Dalla TV ai social</h3>
-    <p>Accanto alle puntate in studio, EffeMotori ha puntato con decisione sui social e su YouTube, con contenuti curati come in TV: documentari come <i>Corso Marche 38 – Direzione Safari</i>, dedicato agli “uomini ombra” della Lancia e alla rinascita della Delta Safari; interviste a campioni come Marco Lucchinelli e Miki Biasion; reel e aftermovie dalle gare, come lo speedway a Terenzano.</p>
-    <p>Alcuni di questi contenuti hanno raggiunto numeri importanti: il solo reel con Marco Lucchinelli ha superato i <b>2 milioni di visualizzazioni</b> e, sommando i video più visti, si sfiorano i <b>3 milioni</b>.</p>
+    <p>Accanto alle puntate televisive, EffeMotori sviluppa una produzione sempre più orientata al digitale. YouTube, Instagram e Facebook diventano nuovi spazi per raccontare il motorsport con linguaggi e formati diversi: documentari, interviste, reportage, reel e aftermovie realizzati direttamente sui campi gara.</p>
+    <p>Dalle interviste a campioni come Marco Lucchinelli e Miki Biasion ai documentari storici, come <i>Corso Marche 38 – Direzione Safari</i>, fino agli aftermovie e ai reportage dedicati alle competizioni, con immagini dai circuiti, dai paddock e a contatto diretto con piloti e team.</p>
+    <p>Tra i progetti più significativi c’è <i>Corso Marche 38 – Direzione Safari</i>, un documentario dedicato agli uomini che hanno contribuito alla storia sportiva di Lancia e alla rinascita della Delta Safari.</p>
+    <p>EffeMotori realizza inoltre aftermovie e reportage direttamente dalle competizioni, raccontando gare, paddock e protagonisti attraverso immagini e riprese video. Dai campionati internazionali agli appuntamenti del motorsport nazionale e locale, con contenuti pensati per trasmettere le emozioni delle corse anche a chi le segue attraverso il web.</p>
+    <p>Alcuni contenuti hanno raggiunto numeri importanti: il reel dedicato a Marco Lucchinelli ha superato i <b>2 milioni di visualizzazioni</b>, contribuendo a portare il racconto di EffeMotori a un pubblico sempre più ampio.</p>
   </div>
   <div class="collage">${OGGI.map(c => `<a class="cl ${c.cls}" href="${c.link}" target="_blank" rel="noopener"><img src="${c.img}" alt="${esc(c.titolo)}" loading="lazy"><span class="cl-tag">${c.tipo}</span><span class="cl-info"><b>${esc(c.titolo)}</b><em>${c.dato}</em></span></a>`).join('')}</div>
 </div>`;
