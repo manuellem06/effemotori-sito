@@ -569,3 +569,13 @@ body.scrolled .sport-strip a{padding-block:6px}
 .contatti3 .btn.mail{margin-top:0}
 /* home: storia senza riquadro promo, testo a tutta larghezza */
 .storia-home{grid-template-columns:1fr}
+/* contatti: email e social uno sopra l'altro a sinistra, orari TV a destra: niente spazi vuoti */
+.contatti3{grid-template-columns:1fr 1fr}
+.ccol{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media (max-width:860px){.contatti3{grid-template-columns:1fr}}
+/* home: "La nostra storia" al centro */
+.storia-home .storia-txt{width:100%;max-width:900px;margin:0 auto;text-align:center}
+.storia-home .storia-txt p{margin:0 auto}
+.storia-home .sec-head{justify-content:center;gap:28px}
+.contatti3{align-items:start}
+.contatti3 .cbox.dark .btn{margin-top:0}

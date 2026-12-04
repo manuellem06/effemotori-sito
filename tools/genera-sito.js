@@ -5,10 +5,14 @@ const path = require('path');
 const { SEZIONI, classifica } = require('./sport');
 const notizie = require('./notizie');
 const miniature = require('./miniature');
+const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
 const C = path.join(ROOT, 'contenuti');
 const OUT = path.join(ROOT, 'sito');
+// versione di CSS e JS nell'indirizzo: quando cambiano, i browser scaricano subito quelli nuovi
+const versione = file => crypto.createHash('md5').update(fs.readFileSync(path.join(OUT, file))).digest('hex').slice(0, 8);
+const V_CSS = versione('css/style.css'), V_JS = versione('js/app.js');
 const cfg = JSON.parse(fs.readFileSync(path.join(C, 'config.json'), 'utf8'));
 // archivio importato dal vecchio blog + notizie scritte dal pannello /admin
 const NUOVE = notizie.carica(C, classifica);
@@ -64,7 +68,7 @@ function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutt
 <link rel="preload" href="/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/saira-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${datiStrutturati || ''}
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=${V_CSS}">
 </head>
 <body>`;
 }
@@ -137,7 +141,7 @@ function footer() {
   </div>
   <div class="wrap copy">© ${anno} Effemotori Telefriuli · Notizie di motorsport dal Friuli Venezia Giulia</div>
 </footer>
-<script src="/js/app.js"></script>
+<script src="/js/app.js?v=${V_JS}"></script>
 </body>
 </html>`;
 }
@@ -452,6 +456,7 @@ function contatti() {
 <section class="page-head dark cut-bottom"><span class="taglio basso"></span><div class="wrap"><span class="kicker">Redazione</span><h1>Contatti</h1><p>Email, social e orari della trasmissione</p></div></section>
 <section class="wrap sec">
   <div class="contatti3">
+    <div class="ccol">
     <div class="cbox">
       <h3>Email</h3>
       <p>Scrivi alla redazione di EffeMotori.</p>
@@ -464,6 +469,7 @@ function contatti() {
         <a class="ig" href="${s.instagram.url}" target="_blank" rel="noopener">${ICON.instagram} Instagram</a>
         <a class="yt" href="${s.youtube.url}" target="_blank" rel="noopener">${ICON.youtube} YouTube</a>
       </div>
+    </div>
     </div>
     <div class="cbox dark">
       <h3>In TV su Telefriuli · canale ${cfg.canale}</h3>
