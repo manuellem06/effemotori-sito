@@ -12,6 +12,9 @@
    - **Testo**: puoi usare grassetto, corsivo, link e titoletti dalla barra sopra il testo
 5. Premi **Salva / Pubblica**. Dopo 1–2 minuti la notizia è sul sito: in home, nella sezione dello sport e nell'archivio.
 
+Puoi salvare, correggere e cancellare quante volte vuoi: non ci sono limiti di pubblicazioni.
+Se GitHub ti chiede di autorizzare "Effemotori pannello", premi **Authorize** (succede solo la prima volta).
+
 **Correggere o nascondere una notizia:** aprila dall'elenco, modifica e salva.
 Per toglierla dal sito senza cancellarla, togli la spunta **Pubblicata**.
 

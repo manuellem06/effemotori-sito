@@ -49,20 +49,31 @@ Metti le immagini degli ultimi post in `sito/img/instagram/` chiamandole 01.jpg,
 Facoltativo: in `contenuti/config.json` → `social.instagram.postLink` una lista con i link dei singoli post, nello stesso ordine.
 Poi `node tools/genera-sito.js`. Senza immagini la griglia non compare.
 
-## Sicurezza
-- Intestazioni di sicurezza in `netlify.toml` (anche l'anteprima locale le usa). Se si aggiunge un servizio esterno
-  (es. un nuovo sito di video o il pannello /admin), va aggiunto lì, altrimenti il browser lo blocca.
-- Attivare la verifica in due passaggi su: Gmail, GitHub, Netlify e registrar del dominio (per tutti gli utenti).
-- Dominio: rinnovo automatico e blocco del trasferimento attivi.
+## Dove sta il sito (dal 4 dicembre 2026)
+- **Sito**: Cloudflare Pages, progetto `effemotori-sito` (collegato a GitHub manuellem06/effemotori-sito, ramo main).
+  Build: `node tools/genera-sito.js`, cartella pubblicata `sito`, variabile NODE_VERSION=22.
+  Ogni modifica caricata su GitHub (anche dal pannello) ripubblica il sito in 1–2 minuti. Gratis: traffico illimitato, 500 pubblicazioni al mese.
+- **Dominio** effemotori.net: registrato su Name.com (account dell'utente), scadenza 28/11/2027, rinnovo automatico su Name.com.
+  Nameserver Cloudflare (kellen / naya .ns.cloudflare.com). www.effemotori.net rimanda a effemotori.net (regola Redirect su Cloudflare).
+- **DNS** su Cloudflare: NON cancellare il record TXT `google-site-verification=…` (serve a Google Search Console).
+- **Login del pannello**: Worker Cloudflare `sveltia-cms-auth` (sveltia-cms-auth.manuelangileri06.workers.dev) con i segreti
+  GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_DOMAINS; OAuth App su GitHub "Effemotori pannello" (callback …workers.dev/callback).
+- Netlify non si usa più.
 
-## Google e indirizzo del sito
-- `contenuti/config.json` → `urlSito`: ORA è provvisorio (https://effemotori.netlify.app). Quando avete il dominio vero,
-  cambiatelo lì e rigenerate: si aggiornano link canonici, anteprime social, sitemap.xml e robots.txt.
-- Dopo la pubblicazione: registrare il sito su Google Search Console e inviare `/sitemap.xml`.
+## Sicurezza
+- Intestazioni di sicurezza in `sito/_headers` (Cloudflare). L'anteprima locale legge ancora `netlify.toml`: tenere i due file uguali.
+  Le regole su cosa possono caricare le pagine (Content-Security-Policy) sono dentro ogni pagina (tools/genera-sito.js):
+  se si aggiunge un servizio esterno (es. un nuovo sito di video) va aggiunto lì, altrimenti il browser lo blocca.
+- Attivare la verifica in due passaggi su: Gmail, GitHub, Cloudflare e Name.com.
+- Dominio: rinnovo automatico e blocco del trasferimento attivi su Name.com.
+
+## Google
+- Proprietà Google Search Console di tipo Dominio (effemotori.net), sitemap: https://effemotori.net/sitemap.xml
+- Gli indirizzi delle pagine non hanno ".html" (es. /chi-siamo); i vecchi con .html rimandano ai nuovi.
 - Il carattere Saira è salvato in `sito/fonts/` (nessuna richiesta a Google Fonts).
 
 ## Pannello notizie (/admin)
-- Pannello Sveltia CMS in `sito/admin/` (configurazione: `sito/admin/config.yml`).
+- Pannello Sveltia CMS in `sito/admin/` (configurazione: `sito/admin/config.yml`), su https://effemotori.net/admin
 - Ogni notizia è un file in `contenuti/notizie/*.md`, le foto vanno in `sito/img/notizie/`.
-- A ogni salvataggio il pannello aggiorna GitHub e Netlify rigenera il sito (1–2 minuti).
+- A ogni salvataggio il pannello aggiorna GitHub e Cloudflare rigenera il sito (1–2 minuti).
 - Guida per chi scrive le notizie: `GUIDA-PANNELLO.md`.
