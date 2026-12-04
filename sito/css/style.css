@@ -579,3 +579,16 @@ body.scrolled .sport-strip a{padding-block:6px}
 .storia-home .sec-head{justify-content:center;gap:28px}
 .contatti3{align-items:start}
 .contatti3 .cbox.dark .btn{margin-top:0}
+
+/* slider home: foto intera (non tagliata) a destra, con sfumatura forte a sinistra sotto il titolo */
+@media (min-width:861px){
+  .slide{grid-template-columns:1fr;position:relative;height:clamp(380px,38vw,600px)}
+  .sl-img{grid-column:auto;grid-row:auto;position:absolute;top:0;right:0;height:100%;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;object-position:right center;background:none;clip-path:none;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 110px,rgba(0,0,0,.45) 260px,rgba(0,0,0,.8) 380px,#000 480px);
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.12) 110px,rgba(0,0,0,.45) 260px,rgba(0,0,0,.8) 380px,#000 480px)}
+  .slide-txt{grid-column:1;max-width:min(560px,44vw);text-shadow:0 2px 14px rgba(0,0,0,.85)}
+  .slide-txt h1{margin-right:0}
+}
+@media (max-width:860px){
+  .sl-img{aspect-ratio:3/2;height:auto;object-fit:contain;background:var(--ink);-webkit-mask-image:none;mask-image:none}
+}
