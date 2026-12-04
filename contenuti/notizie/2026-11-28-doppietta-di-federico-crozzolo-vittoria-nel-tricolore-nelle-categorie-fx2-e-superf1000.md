@@ -2,7 +2,7 @@
 titolo: Doppietta di Federico Crozzolo, vittoria nel tricolore nelle categorie FX2 e SuperF1000
 data: 2026-11-28
 sport: pista
-copertina: /img/notizie/Crozzolo Vallelunga FX2.png
+copertina: /img/notizie/crozzolo-vallelunga-fx2.webp
 foto: []
 pubblicata: true
 ---

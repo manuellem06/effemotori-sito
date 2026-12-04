@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { SEZIONI, classifica } = require('./sport');
 const notizie = require('./notizie');
+const miniature = require('./miniature');
 
 const ROOT = path.join(__dirname, '..');
 const C = path.join(ROOT, 'contenuti');
@@ -144,9 +145,13 @@ function footer() {
 // ---------- componenti ----------
 const lettura = a => a.m ? `<span class="lettura">${a.m} min</span>` : '';
 const imgOr = a => a.img || '/img/logo-effemotori-telefriuli.jpg';
+// miniatura leggera per le anteprime (se esiste), altrimenti la foto originale
+let MINI = new Map();
+const mini = src => MINI.get(src) || src;
+const imgMini = a => mini(imgOr(a));
 const card = (a, cls = '') => `
 <a class="card ${cls}" href="/articolo/${a.id}.html">
-  <div class="card-img"><img src="${esc(imgOr(a))}" alt="" loading="lazy"><span class="badge s-${a.s}">${esc(nomeSport(a.s))}</span></div>
+  <div class="card-img"><img src="${esc(cls === 'big' ? imgOr(a) : imgMini(a))}" alt="" loading="lazy"><span class="badge s-${a.s}">${esc(nomeSport(a.s))}</span></div>
   <div class="card-body"><div class="meta"><time>${dataIt(a.d)}</time>${lettura(a)}</div><h3>${esc(a.t)}</h3><p>${esc(a.x)}</p></div>
 </a>`;
 
@@ -189,10 +194,10 @@ const lineaTempo = () => `<div class="timeline">${TAPPE.map(t => `
 
 // "Dal 2025 a oggi": collage dei contenuti social e YouTube
 const OGGI = [
-  { cls: 'c-yt1', img: '/img/storia/yt-corso-marche-38.png', tipo: 'Documentario', titolo: 'Corso Marche 38 – Direzione Safari', dato: '19 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=ingj4BPuL6o' },
-  { cls: 'c-yt2', img: '/img/storia/yt-lucchinelli.png', tipo: 'Intervista', titolo: 'Marco Lucchinelli – Una vita di corsa', dato: '65 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=m4H2WDW5qmE' },
-  { cls: 'c-r1', img: '/img/storia/reel-biasion.png', tipo: 'Reel', titolo: 'Miki Biasion, campione del mondo rally 1988-89', dato: '216.172 visualizzazioni', link: cfg.social.instagram.url },
-  { cls: 'c-r2', img: '/img/storia/reel-speedway.png', tipo: 'Reel', titolo: 'Speedway a Terenzano', dato: '91.552 visualizzazioni', link: cfg.social.instagram.url },
+  { cls: 'c-yt1', img: '/img/storia/yt-corso-marche-38.webp', tipo: 'Documentario', titolo: 'Corso Marche 38 – Direzione Safari', dato: '19 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=ingj4BPuL6o' },
+  { cls: 'c-yt2', img: '/img/storia/yt-lucchinelli.webp', tipo: 'Intervista', titolo: 'Marco Lucchinelli – Una vita di corsa', dato: '65 mila visualizzazioni su YouTube', link: 'https://www.youtube.com/watch?v=m4H2WDW5qmE' },
+  { cls: 'c-r1', img: '/img/storia/reel-biasion.webp', tipo: 'Reel', titolo: 'Miki Biasion, campione del mondo rally 1988-89', dato: '216.172 visualizzazioni', link: cfg.social.instagram.url },
+  { cls: 'c-r2', img: '/img/storia/reel-speedway.webp', tipo: 'Reel', titolo: 'Speedway a Terenzano', dato: '91.552 visualizzazioni', link: cfg.social.instagram.url },
 ];
 const dal2025 = () => `<div class="oggi">
   <div class="oggi-txt">
@@ -290,7 +295,7 @@ function home() {
     <div class="slide-txt wrap"><span class="badge s-${a.s}">${esc(nomeSport(a.s))}</span><h1>${esc(a.t)}</h1><p>${esc(a.x)}</p><time>${dataIt(a.d)}</time></div>
   </a>`).join('')}
   <div class="sl-arrows"><button class="sl-prev" aria-label="Notizia precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sl-next" aria-label="Notizia successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <div class="sl-dots wrap">${slide.map((a, i) => `<button class="${i === 0 ? 'on' : ''}" aria-label="Notizia ${i + 1}"><span></span><img src="${esc(imgOr(a))}" alt="" loading="lazy"><em>${esc(a.t)}</em></button>`).join('')}</div>
+  <div class="sl-dots wrap">${slide.map((a, i) => `<button class="${i === 0 ? 'on' : ''}" aria-label="Notizia ${i + 1}"><span></span><img src="${esc(imgMini(a))}" alt="" loading="lazy"><em>${esc(a.t)}</em></button>`).join('')}</div>
 </section>
 
 <section class="wrap sec">
@@ -300,7 +305,7 @@ function home() {
 
 <section class="sport-band dark cut-top"><span class="taglio alto"></span><div class="wrap sec">
   ${sezioneTitolo('Scegli il tuo sport')}
-  ${GRUPPI.map(gr => `<h3 class="grp">${gr.nome}</h3><div class="sport-grid">${gr.ids.map(id => `<a href="/sport/${id}.html" class="sport-tile s-${id}"${ultimaFoto[id] ? ` style="background-image:url('${esc(ultimaFoto[id])}')"` : ''}><b>${esc(nomeSport(id))}</b><span>${conta[id] || 0} articoli</span></a>`).join('')}</div>`).join('')}
+  ${GRUPPI.map(gr => `<h3 class="grp">${gr.nome}</h3><div class="sport-grid">${gr.ids.map(id => `<a href="/sport/${id}.html" class="sport-tile s-${id}"${ultimaFoto[id] ? ` style="background-image:url('${esc(mini(ultimaFoto[id]))}')"` : ''}><b>${esc(nomeSport(id))}</b><span>${conta[id] || 0} articoli</span></a>`).join('')}</div>`).join('')}
 </div></section>
 
 <section class="video-band dark"><div class="wrap sec">
@@ -474,6 +479,8 @@ function contatti() {
 // ---------- BUILD ----------
 (async () => {
 YT = await caricaYoutube();
+MINI = await miniature.crea(OUT, indice.map(a => a.img).concat('/img/logo-effemotori-telefriuli.jpg'));
+indice.forEach(a => { const k = imgOr(a); if (MINI.has(k)) a.mi = MINI.get(k); });
 // tempo di lettura: circa 180 parole al minuto, arrotondato per eccesso
 indice.forEach(a => {
   const parole = contenuto(a).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

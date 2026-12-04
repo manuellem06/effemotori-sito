@@ -4,7 +4,7 @@ node_modules/
 .netlify/
 .claude/
 
-# pagine generate: le crea Netlify a ogni pubblicazione (node tools/genera-sito.js)
+# pagine generate: le crea Cloudflare a ogni pubblicazione (node tools/genera-sito.js)
 sito/articolo/
 sito/sport/
 sito/data/
@@ -16,3 +16,6 @@ sito/video.html
 sito/contatti.html
 sito/sitemap.xml
 sito/robots.txt
+
+# miniature create a ogni costruzione (tools/miniature.js)
+sito/img/mini/

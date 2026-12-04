@@ -1,0 +1,11 @@
+{
+  "name": "effemotori-sito",
+  "private": true,
+  "description": "Sito Effemotori Telefriuli: node tools/genera-sito.js",
+  "scripts": {
+    "build": "node tools/genera-sito.js"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

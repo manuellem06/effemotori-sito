@@ -22,6 +22,17 @@ logo_url: /img/logo-effemotori.png
 media_libraries:
   stock_assets:
     providers: []
+  # foto caricate dal pannello: convertite in WebP di alta qualità e ridotte a max 2048 px,
+  # nomi file senza spazi né caratteri strani
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+          height: 2048
 
 media_folder: sito/img/notizie
 public_folder: /img/notizie
