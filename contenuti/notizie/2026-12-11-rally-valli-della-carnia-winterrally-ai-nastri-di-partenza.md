@@ -1,0 +1,11 @@
+---
+titolo: Rally Valli della Carnia WinterRally, ai nastri di partenza
+data: 2026-12-11
+sport: rally
+copertina: /img/notizie/rvdc9834.webp
+foto: []
+ora: 2026-12-11T16:04:00.000Z
+pubblicata: true
+---
+
+**Lunedì 14 dicembre scade il termine per partecipare alla sfida di Ampezzo. Feltrone e Verzegnis protagoniste del Rally Sprint con sei prove speciali e 36,75 chilometri cronometrati.** Ultimi giorni per iscriversi al Valli della Carnia Winter Rally, in programma il 18 e 19 dicembre ad Ampezzo. Gli equipaggi interessati a prendere parte all'appuntamento organizzato da Carnia Pistons avranno tempo fino alle ore 24.00 di lunedì 14 dicembre per completare la procedura attraverso il portale rally enter. L'elenco degli iscritti sarà pubblicato martedì 15 dicembre alle ore 18.00. Il Rally Sprint proporrà una giornata di gara intensa e concentrata, con due prove speciali da affrontare tre volte ciascuna, per un totale di 36,75 chilometri cronometrati interamente su asfalto. Il percorso raggiunge così il massimo chilometraggio consentito dalla normativa, considerando la tolleranza regolamentare del 5%, e conserva il contenuto tecnico che ha sempre contraddistinto il Rally Valli della Carnia. Già apprezzate dagli equipaggi nell'edizione 2024, Feltrone e Verzegnis torneranno a essere teatro del confronto sportivo, proponendo caratteristiche che richiederanno precisione e capacità di adattamento. La Feltrone, lunga 6,25 chilometri, presenta frequenti cambi di ritmo e variazioni nella larghezza della carreggiata, alternando tratti più scorrevoli a passaggi stretti attraverso i centri abitati. Particolarmente impegnativa nella lettura delle traiettorie, offre anche punti di grande interesse per gli spettatori, tra cui il passaggio su un dosso. La Verzegnis, di 6 chilometri, comprende invece una sezione che ripercorre parte del tracciato di una cronoscalata, dove la pulizia di guida e la precisione diventano determinanti. Nel settore iniziale, due inversioni impongono staccate e ripartenze che metteranno alla prova la capacità degli equipaggi di interpretare il percorso. Il programma entrerà nel vivo venerdì 18 dicembre con le ricognizioni e le verifiche sportive e tecniche. Sabato 19 la prima vettura partirà da Ampezzo alle ore 8.00, per affrontare i tre passaggi sulle due speciali prima dell'arrivo, previsto alle 16.30 nella località carnica.
