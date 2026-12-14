@@ -1,0 +1,15 @@
+---
+titolo: Vittoria in Croazia per Mlakar/Delbello al Rally Quadruvium
+data: 2026-12-14
+sport: rally
+copertina: /img/notizie/mlakar-delbello-rallye-show-quadrivium-12-12-2026-foto-alessandro-cepek.webp
+foto: []
+ora: 2026-12-14T10:18:00.000Z
+pubblicata: true
+---
+
+Nuova gara, nuovo terreno e tanta voglia di rally, questi i presupposti dei portacolori della Scuderia Gorizia Corse Alberto Mlakar e Cristina Delbello che hanno partecipato in Croazia al Rally Show Quadrivium sabato 12 e domenica 13 dicembre. Per il pilota Alberto uno stimolo aggiuntivo è stato il premio ricevuto dal Comune di Gorizia giovedì 10 dicembre nella cerimonia “Gorizia premia i suoi campioni” dove sono stati premiati trenta atleti goriziani e numerose società sportive cittadine tra cui la Scuderia Gorizia Corse. Epicentro della gara il parco assistenza nella cittadina di Karojba in Istria, a circa 70 chilometri dal confine italiano, da cui partiva e arrivava la prova speciale sterrata di 12,66 chilometri, con tratti medio veloci inframezzati da bivi secchi, che si è disputata due volte sabato (il secondo passaggio notturno) e altrettante due domenica. Il percorso di terra rossa dopo il fango delle ricognizioni si è indurito anche se è rimasto insidioso soprattutto nel primo giro domenicale in parte ghiacciato. Al via 109 equipaggi di cui ben 53 italiani. La consueta Peugeot 106 è stata dotata di apposito assetto e gomme Hankook ed è stata efficacemente assistita da Uros Stokelj e Matjaz Sarzina. Il duo isontino, inserito in Klasa 2 con altri quattro equipaggi tutti italiani, è partito subito forte raggiungendo in breve un concorrente che partiva due minuti prima e che non dandogli strada li ha penalizzati cronometricamente. Con tempestività hanno portato in direzione gara il video cameracar e gli è stato assegnato un tempo identico al primo di classe. Nel passaggio notturno hanno realizzato il 27° tempo assoluto e 1° di categoria rifilando oltre 24 secondi al diretto avversario. Nella terza prova, la prima della domenica, con un passo sempre più agguerrito hanno realizzato il 19° tempo assoluto e ancora 1° di categoria con altri 46 secondi di distacco al primo rivale. Nella quarta ed ultima prova hanno calzato la vettura all’anteriore con le gomme morbide e realizzato addirittura il 17°tempo assoluto rifilando oltre un minuto al più vicino inseguitore. Per somma dei tempi Alberto Mlakar e Cristina Delbello hanno ottenuto un ottimo 26°posto assoluto e una schiacciante vittoria in Klasa 2 con oltre due minuti e tredici secondi di distacco al secondo di categoria. Per il pilota Alberto Mlakar e la navigatrice Cristina Delbello la prima gara della carriera sullo sterrato è stata emozionante e vincente, la 10a partecipazione insieme del 2026 li promuove con 10 e lode, ma la stagione non è finita perché sabato 19 dicembre parteciperanno al Winter Rally in Carnia per un’altra inedita gara dove non saranno l’unico equipaggio della Scuderia Gorizia Corse.
+
+Testo Luca Benossi addetto stampa Scuderia Gorizia Corse
+
+Foto Alessandro Cepek
