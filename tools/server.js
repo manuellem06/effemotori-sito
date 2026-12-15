@@ -13,7 +13,7 @@ http.createServer((q, r) => {
   if (p.endsWith('/')) p += 'index.html';
   let f = path.join(R, path.normalize(p));
   if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html'; // indirizzi senza .html, come su Cloudflare
-  if (!f.startsWith(R) || !fs.existsSync(f)) { r.writeHead(404); return r.end('404'); }
+  if (!f.startsWith(R) || !fs.existsSync(f)) { const p404 = path.join(R, '404.html'); r.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', ...H }); return r.end(fs.existsSync(p404) ? fs.readFileSync(p404) : '404'); } // come Cloudflare
   r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream', ...H });
   fs.createReadStream(f).pipe(r);
 }).listen(8080, () => console.log('http://localhost:8080', '(intestazioni:', Object.keys(H).length + ')'));

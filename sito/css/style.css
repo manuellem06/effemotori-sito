@@ -624,3 +624,9 @@ body.scrolled .sport-strip a{padding-block:6px}
 /* "Dal 2025 a oggi": foto dello studio sopra il collage dei video */
 .oggi-media{min-width:0;display:flex;flex-direction:column;gap:10px}
 .oggi-foto{display:block;width:100%;height:auto;border-radius:var(--r);background:#111}
+
+/* pagina non trovata (404) */
+.cerca-404{max-width:720px}
+.cerca-404 input{flex:1;min-width:0;flex-basis:240px;font:inherit;font-size:16.5px;padding:12px 14px;border:1px solid #d5d5d1;border-radius:8px;background:#fff;color:var(--text)}
+.cerca-404 .btn{margin-top:0}
+.torna-home{margin:0}

@@ -390,6 +390,22 @@ function archivio() {
 </section>` + footer();
 }
 
+// ---------- PAGINA NON TROVATA (404) ----------
+// Cloudflare la mostra per ogni indirizzo che non esiste, con il codice 404:
+// così Google non scambia gli indirizzi sbagliati per doppioni della home
+function paginaNonTrovata() {
+  return head({ titolo: 'Pagina non trovata', url: '/404', datiStrutturati: '<meta name="robots" content="noindex">' }) + header() + `
+<section class="page-head dark cut-bottom"><span class="taglio basso"></span><div class="wrap"><span class="kicker">Errore 404</span><h1>Pagina non trovata</h1><p>La pagina che cerchi non esiste o è stata spostata. Prova a cercarla nell’archivio.</p></div></section>
+<section class="wrap sec">
+  <form class="filters cerca-404" action="/archivio" method="get">
+    <input type="search" name="q" placeholder="Cerca un pilota, una gara, una scuderia…" aria-label="Cerca nell’archivio">
+    <button class="btn" type="submit">Cerca</button>
+  </form>
+  <p class="torna-home"><a class="btn" href="/">Torna alla home</a></p>
+</section>
+<section class="wrap sec">${sezioneTitolo('Ultime notizie', '/archivio.html', 'Tutto l’archivio')}<div class="grid g4">${indice.slice(0, 4).map(a => card(a)).join('')}</div></section>` + footer();
+}
+
 // ---------- TRASMISSIONE ----------
 function trasmissione() {
   return head({ titolo: 'Chi siamo', descrizione: 'La storia di EffeMotori, la trasmissione di Telefriuli dedicata al motorsport del Friuli Venezia Giulia', url: '/chi-siamo.html' }) + header('trasmissione') + `
@@ -525,6 +541,7 @@ write('chi-siamo.html', trasmissione());
 write('trasmissione.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/chi-siamo.html"><link rel="canonical" href="/chi-siamo.html"><title>Chi siamo</title><a href="/chi-siamo.html">Chi siamo</a>');
 write('video.html', video());
 write('contatti.html', contatti());
+write('404.html', paginaNonTrovata());
 indice.forEach((a, i) => write(`articolo/${a.id}.html`, articolo(a, i)));
 // mappa del sito per Google e regole per i motori di ricerca
 const base = cfg.urlSito.replace(/\/$/, '');
