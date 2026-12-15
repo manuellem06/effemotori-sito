@@ -1,5 +1,5 @@
 ---
-titolo: Winnter Rally - Valli della Carnia, l'elenco iscritti.
+titolo: Winter Rally - Valli della Carnia, l'elenco iscritti.
 data: 2026-12-15
 sport: rally
 copertina: /img/notizie/bostjan-avbelj-foto-pro-one-media.webp
