@@ -63,8 +63,8 @@ const ICON = {
 };
 
 // ---------- layout ----------
-// autore delle notizie (lo leggono Google e i social)
-const AUTORE = { '@type': 'Person', name: 'Marco Angileri', url: 'https://effemotori.net/chi-siamo' };
+// autore delle notizie (lo leggono Google e i social): la redazione, non una singola persona
+const AUTORE = { '@type': 'Organization', name: 'Redazione Effemotori', url: 'https://effemotori.net/chi-siamo' };
 // data e ora di pubblicazione complete: quella salvata dal pannello, altrimenti mezzogiorno del giorno
 const dataOra = a => (a.o ? new Date(a.o).toISOString().replace(/\.\d{3}Z$/, 'Z') : `${a.d}T12:00:00+01:00`);
 
@@ -479,7 +479,7 @@ function articolo(a, i) {
   <header class="art-top dark"><div class="wrap art-head">
     <div class="badges">${tags(a).map(x => `<a href="/sport/${x}.html" class="badge s-${x}">${esc(nomeSport(x))}</a>`).join(" ")}</div>
     <h1>${esc(a.t)}</h1>
-    <div class="art-meta"><time datetime="${quando}">${dataIt(a.d)}</time> · di <a href="/chi-siamo.html" rel="author">Marco Angileri</a> · <span class="lettura-art">${a.m} min di lettura</span>
+    <div class="art-meta"><time datetime="${quando}">${dataIt(a.d)}</time> · Redazione Effemotori · <span class="lettura-art">${a.m} min di lettura</span>
       <span class="share">
         <a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener" aria-label="Condividi su Facebook">${ICON.facebook}</a>
         <a href="https://wa.me/?text=${encodeURIComponent(a.t + ' ')}${share}" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">${ICON.whatsapp}</a>
