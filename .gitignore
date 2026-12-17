@@ -17,6 +17,8 @@ sito/contatti.html
 sito/404.html
 sito/sitemap.xml
 sito/robots.txt
+sito/news-sitemap.xml
+sito/feed.xml
 
 # miniature create a ogni costruzione (tools/miniature.js)
 sito/img/mini/

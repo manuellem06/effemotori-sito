@@ -63,7 +63,12 @@ const ICON = {
 };
 
 // ---------- layout ----------
-function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutturati }) {
+// autore delle notizie (lo leggono Google e i social)
+const AUTORE = { '@type': 'Person', name: 'Marco Angileri', url: 'https://effemotori.net/chi-siamo' };
+// data e ora di pubblicazione complete: quella salvata dal pannello, altrimenti mezzogiorno del giorno
+const dataOra = a => (a.o ? new Date(a.o).toISOString().replace(/\.\d{3}Z$/, 'Z') : `${a.d}T12:00:00+01:00`);
+
+function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutturati, robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', extra = '' }) {
   const t = titolo ? `${titolo} | ${cfg.nome}` : `${cfg.nome} – ${cfg.sottotitolo}`;
   const img = immagine || `${cfg.urlSito}/img/logo-effemotori-telefriuli.jpg`;
   return `<!doctype html>
@@ -74,6 +79,7 @@ function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutt
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.bp.blogspot.com https://blogger.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://youtube.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(descrizione || cfg.sottotitolo)}">
+<meta name="robots" content="${robots}">
 <meta property="og:type" content="${tipo}">
 <meta property="og:title" content="${esc(titolo || cfg.nome)}">
 <meta property="og:description" content="${esc(descrizione || cfg.sottotitolo)}">
@@ -83,6 +89,7 @@ function head({ titolo, descrizione, immagine, url, tipo = 'website', datiStrutt
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.png">
 <link rel="canonical" href="${esc(cfg.urlSito + (url || '/'))}">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.nome)} – Ultime notizie" href="/feed.xml">${extra}
 <link rel="preload" href="/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/saira-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${datiStrutturati || ''}
@@ -394,7 +401,7 @@ function archivio() {
 // Cloudflare la mostra per ogni indirizzo che non esiste, con il codice 404:
 // così Google non scambia gli indirizzi sbagliati per doppioni della home
 function paginaNonTrovata() {
-  return head({ titolo: 'Pagina non trovata', url: '/404', datiStrutturati: '<meta name="robots" content="noindex">' }) + header() + `
+  return head({ titolo: 'Pagina non trovata', url: '/404', robots: 'noindex' }) + header() + `
 <section class="page-head dark cut-bottom"><span class="taglio basso"></span><div class="wrap"><span class="kicker">Errore 404</span><h1>Pagina non trovata</h1><p>La pagina che cerchi non esiste o è stata spostata. Prova a cercarla nell’archivio.</p></div></section>
 <section class="wrap sec">
   <form class="filters cerca-404" action="/archivio" method="get">
@@ -461,20 +468,25 @@ function articolo(a, i) {
   const m0 = html.match(/^\s*(<p>\s*)?<img src="([^"]+)"[^>]*>/);
   const cover = m0 ? m0[2] : null;
   if (m0) corpo = html.replace(/<img src="[^"]+"[^>]*>/, '');
-  const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.t.slice(0, 110), datePublished: a.d, dateModified: a.d, image: big ? [big] : undefined, articleSection: nomeSport(a.s), inLanguage: 'it-IT', mainEntityOfPage: cfg.urlSito + url, author: { '@type': 'Organization', name: cfg.nome, url: cfg.urlSito }, publisher: { '@type': 'Organization', name: cfg.nome, logo: { '@type': 'ImageObject', url: cfg.urlSito + '/img/logo-effemotori.png' } } };
-  return head({ titolo: a.t, descrizione: a.x, immagine: big, url, tipo: 'article', datiStrutturati: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }) + header(a.s) + `
+  // foto con descrizione (per Google Immagini): il titolo della notizia, numerato se le foto sono più d'una
+  let nFoto = cover ? 1 : 0;
+  corpo = corpo.replace(/<img\b[^>]*>/g, tag => /\balt="[^"]*[^"\s][^"]*"/.test(tag) ? tag
+    : tag.replace(/\s+alt=("[^"]*"|'[^']*')?/i, '').replace(/^<img/, `<img alt="${esc(a.t)} – foto ${++nFoto}"`));
+  const quando = dataOra(a);
+  const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.t.slice(0, 110), datePublished: quando, dateModified: quando, image: big ? [big] : undefined, articleSection: nomeSport(a.s), inLanguage: 'it-IT', mainEntityOfPage: cfg.urlSito + url, author: AUTORE, publisher: { '@type': 'NewsMediaOrganization', name: cfg.nome, url: cfg.urlSito, logo: { '@type': 'ImageObject', url: cfg.urlSito + '/img/logo-effemotori.png' } } };
+  return head({ titolo: a.t, descrizione: a.x, immagine: big, url, tipo: 'article', extra: `\n<meta property="article:published_time" content="${quando}">\n<meta property="article:section" content="${esc(nomeSport(a.s))}">\n<meta name="author" content="${AUTORE.name}">`, datiStrutturati: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }) + header(a.s) + `
 <article class="art">
   <header class="art-top dark"><div class="wrap art-head">
     <div class="badges">${tags(a).map(x => `<a href="/sport/${x}.html" class="badge s-${x}">${esc(nomeSport(x))}</a>`).join(" ")}</div>
     <h1>${esc(a.t)}</h1>
-    <div class="art-meta"><time datetime="${a.d}">${dataIt(a.d)}</time> · Redazione Effemotori · <span class="lettura-art">${a.m} min di lettura</span>
+    <div class="art-meta"><time datetime="${quando}">${dataIt(a.d)}</time> · di <a href="/chi-siamo.html" rel="author">Marco Angileri</a> · <span class="lettura-art">${a.m} min di lettura</span>
       <span class="share">
         <a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener" aria-label="Condividi su Facebook">${ICON.facebook}</a>
         <a href="https://wa.me/?text=${encodeURIComponent(a.t + ' ')}${share}" target="_blank" rel="noopener" aria-label="Condividi su WhatsApp">${ICON.whatsapp}</a>
       </span>
     </div>
   </div></header>
-  ${cover ? `<figure class="wrap art-cover"><img src="${esc(cover)}" alt=""></figure>` : ''}
+  ${cover ? `<figure class="wrap art-cover"><img src="${esc(cover)}" alt="${esc(a.t)}" fetchpriority="high"></figure>` : ''}
   <div class="wrap art-body">${corpo}</div>
   <div class="wrap art-nav">
     ${prec ? `<a href="/articolo/${prec.id}.html" class="prev"><small>← Articolo precedente</small>${esc(prec.t)}</a>` : '<span></span>'}
@@ -549,9 +561,41 @@ const oggi = new Date().toISOString().slice(0, 10);
 const pagine = ['/', '/chi-siamo.html', '/video.html', '/archivio.html', '/contatti.html', ...SPORT_ALL.map(x => `/sport/${x.id}.html`)];
 const righe = [
   ...pagine.map(p => `<url><loc>${base}${p}</loc><lastmod>${oggi}</lastmod></url>`),
-  ...indice.map(a => `<url><loc>${base}/articolo/${a.id}.html</loc><lastmod>${a.d}</lastmod></url>`),
+  ...indice.map(a => `<url><loc>${base}/articolo/${a.id}.html</loc><lastmod>${dataOra(a)}</lastmod></url>`),
 ];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + righe.join('\n') + '\n</urlset>\n');
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${base}/sitemap.xml\n`);
+
+// sitemap per Google Notizie: solo le notizie degli ultimi 2 giorni (regola di Google)
+const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const recenti = indice.filter(a => Date.now() - Date.parse(dataOra(a)) < 2 * 24 * 3600 * 1000).slice(0, 1000);
+write('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' +
+  recenti.map(a => `<url><loc>${base}/articolo/${a.id}.html</loc><news:news><news:publication><news:name>${xml(cfg.nome)}</news:name><news:language>it</news:language></news:publication><news:publication_date>${dataOra(a)}</news:publication_date><news:title>${xml(a.t)}</news:title></news:news></url>`).join('\n') +
+  '\n</urlset>\n');
+
+// feed RSS con le ultime 30 notizie (Google, app di notizie, lettori RSS)
+const rfc = a => new Date(dataOra(a)).toUTCString();
+const assoluto = src => (/^https?:/.test(src) ? src : base + src);
+write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>${xml(cfg.nome)}</title>
+<link>${base}/</link>
+<atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>${xml(cfg.sottotitolo)}</description>
+<language>it-it</language>
+<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${indice.slice(0, 30).map(a => `<item>
+<title>${xml(a.t)}</title>
+<link>${base}/articolo/${a.id}.html</link>
+<guid isPermaLink="true">${base}/articolo/${a.id}.html</guid>
+<pubDate>${rfc(a)}</pubDate>
+<dc:creator>${AUTORE.name}</dc:creator>
+<category>${xml(nomeSport(a.s))}</category>
+<description>${xml(a.x || '')}</description>${a.img ? `\n<media:content url="${xml(assoluto(imgOr(a)))}" medium="image"/>` : ''}
+</item>`).join('\n')}
+</channel>
+</rss>
+`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${base}/sitemap.xml\nSitemap: ${base}/news-sitemap.xml\n`);
 console.log(`Sito generato: ${indice.length} articoli, ${SPORT_ALL.length} sezioni sport.`);
 })();
