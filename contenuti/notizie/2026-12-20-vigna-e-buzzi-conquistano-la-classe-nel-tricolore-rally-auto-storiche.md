@@ -2,8 +2,9 @@
 titolo: Vigna e Buzzi conquistano la classe nel Tricolore Rally Auto Storiche
 data: 2026-12-20
 sport: rally
-copertina: /img/notizie/buzzi-vigna.webp
-foto: []
+copertina: /img/notizie/vigna-buzzi-sanremo.webp
+foto:
+  - /img/notizie/buzzi-vigna.webp
 ora: 2026-12-20T11:46:00.000Z
 pubblicata: true
 ---
