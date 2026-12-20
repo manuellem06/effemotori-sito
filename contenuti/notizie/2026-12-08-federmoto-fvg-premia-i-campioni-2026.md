@@ -1,7 +1,7 @@
 ---
 titolo: Federmoto FVg premia i campioni 2026
 data: 2026-12-08
-sport: motocross
+sport: eventi
 copertina: /img/notizie/ec-lignano.webp
 foto: []
 ora: 2026-12-08T10:31:00.000Z
