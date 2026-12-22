@@ -2,8 +2,11 @@
 titolo: 'Il trionfo di Matteo De Sabbata al Winter Rally Valli della Carnia: il finale più bello!'
 data: 2026-12-22
 sport: rally
-copertina: /img/notizie/aa-desabbata-3.webp
-foto: []
+copertina: /img/notizie/il-de-sabbata.webp
+foto:
+  - /img/notizie/aa-desabbata-2.webp
+  - /img/notizie/aa-desabbata-3.webp
+  - /img/notizie/aa-desabbata-4.webp
 ora: 2026-12-22T09:31:00.000Z
 pubblicata: true
 ---
