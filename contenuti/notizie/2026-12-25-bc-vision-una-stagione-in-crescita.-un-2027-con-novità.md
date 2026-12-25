@@ -1,5 +1,5 @@
 ---
-titolo: Bc Vision una stagione in crescita. Un 2027 con novità.
+titolo: Bc Vision una stagione in crescita. Pronti per un 2027 di novità.
 data: 2026-12-25
 sport: rally
 copertina: /img/notizie/tomasso-spangaro-pro-one-media.webp
