@@ -8,7 +8,7 @@ ora: 2026-12-25T13:34:00.000Z
 pubblicata: true
 ---
 
-**_L Winter Rally Tomasso secondo, il giovane Schneider sugli scudi, Giatti e Laurencich per onore di firma nella sfida sprint bersagliata dalla pioggia Il bilancio 2026 è nel complesso positivo visto l’incremento delle partecipazioni. E per il 2027 ci sono nuove ambizioni._**  
+**_Al Winter Rally Tomasso secondo, il giovane Schneider sugli scudi, Giatti e Laurencich per onore di firma nella sfida sprint bersagliata dalla pioggia Il bilancio 2026 è nel complesso positivo visto l’incremento delle partecipazioni. E per il 2027 ci sono nuove ambizioni._**  
 
 Natale periodo di feste prolungate e buoni pensieri. D’obbligo stilare un bilancio, prima di accomodarsi a tavola per le rituali abbuffate. L’ultimo atto del 2026 per **BC Vision Motorsport** è stato il Winterrally di Ampezzo, una sfida sprint bersagliata dalla pioggia. L’asfalto viscido a tanti non è affatto congeniale, ma l’arte del traverso impone di adattarsi a ogni condizione e cercare di tirare fuori comunque il massimo. Imperativo rispettato da **Dimitri Tomasso - Thomas Spangaro (Skoda Fabia RS)**, secondi assoluti, autori di due scratch sulle sei prove speciali. Il driver di Frisanco, che ha diradato fortemente gli impegni agonistici e quest’anno aveva solo i riferimenti di un Piancavallo finito anzitempo per una banale toccata, ha corso con la testa e il cuore come gli riesce meglio. La soddisfazione del risultato ottenuto è di stimolo per rimettersi in gioco sul serio nel 2027. Portare al limite una vettura Rally2 richiede allenamento, test, chilometri di prove speciali. Non basta il manico, insomma, sebbene sia componente fondamentale.
 
