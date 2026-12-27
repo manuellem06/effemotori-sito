@@ -127,3 +127,19 @@ document.querySelectorAll('.tappa-img').forEach(b => b.addEventListener('click',
   lb.addEventListener('click', () => lb.remove());
   document.body.appendChild(lb);
 }));
+
+// Contatore delle visualizzazioni: dice solo quale pagina è aperta e da quale sito si arriva (niente cookie)
+(() => {
+  if (document.querySelector('meta[name="robots"][content^="noindex"]')) return;
+  let fatto = false;
+  const conta = () => {
+    if (fatto || document.visibilityState !== 'visible') return;
+    fatto = true;
+    let r = '';
+    try { r = new URL(document.referrer).hostname; } catch {}
+    if (!r && /[?&]fbclid=/.test(location.search)) r = 'facebook.com';
+    fetch('/api/visite', { method: 'POST', body: JSON.stringify({ p: location.pathname, r }), keepalive: true }).catch(() => {});
+  };
+  conta();
+  document.addEventListener('visibilitychange', conta);
+})();

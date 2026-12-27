@@ -8,11 +8,14 @@ const H = {};
 for (const m of toml.matchAll(/^\s*([A-Za-z-]+)\s*=\s*"([^"]*)"\s*$/gm)) if (/-/.test(m[1])) H[m[1]] = m[2];
 delete H['Strict-Transport-Security']; // solo per https
 if (H['Content-Security-Policy']) H['Content-Security-Policy'] = H['Content-Security-Policy'].replace('; upgrade-insecure-requests', '');
+// contatore delle visite: gira la stessa funzione di Cloudflare con un database finto, in memoria e con numeri inventati
+const visite = require('./visite-prova');
 http.createServer((q, r) => {
+  if (q.url.split('?')[0] === '/api/visite') return visite(q, r);
   let p = decodeURIComponent(q.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
   let f = path.join(R, path.normalize(p));
-  if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html'; // indirizzi senza .html, come su Cloudflare
+  if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html'; // indirizzi senza .html, come su Cloudflare
   if (!f.startsWith(R) || !fs.existsSync(f)) { const p404 = path.join(R, '404.html'); r.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', ...H }); return r.end(fs.existsSync(p404) ? fs.readFileSync(p404) : '404'); } // come Cloudflare
   r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream', ...H });
   fs.createReadStream(f).pipe(r);
