@@ -131,6 +131,15 @@ document.querySelectorAll('.tappa-img').forEach(b => b.addEventListener('click',
 // Contatore delle visualizzazioni: dice solo quale pagina è aperta e da quale sito si arriva (niente cookie)
 (() => {
   if (document.querySelector('meta[name="robots"][content^="noindex"]')) return;
+  // i dispositivi della redazione non si contano: segnati entrando nel pannello, oppure aprendo effemotori.net/?noncontare
+  try {
+    if (new URLSearchParams(location.search).has('noncontare')) {
+      localStorage.setItem('eff-non-contare', '1');
+      history.replaceState(null, '', location.pathname);
+      alert('Fatto: le visite da questo dispositivo non vengono più contate.');
+    }
+    if (localStorage.getItem('eff-non-contare') === '1') return;
+  } catch {}
   let fatto = false;
   const conta = () => {
     if (fatto || document.visibilityState !== 'visible') return;

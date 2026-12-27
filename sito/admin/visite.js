@@ -7,6 +7,7 @@ const el = (tag, cls, testo) => { const e = document.createElement(tag); if (cls
 const data = (g, o) => new Date(g + 'T12:00:00Z').toLocaleDateString('it-IT', { timeZone: 'UTC', ...o });
 const FONTI = { facebook: 'Facebook', instagram: 'Instagram', google: 'Google', whatsapp: 'WhatsApp', diretto: 'Diretto, app e messaggi', sito: 'Da altre pagine del sito', altri: 'Altri siti' };
 const PAGINE = { '/': 'Pagina iniziale', '/archivio': 'Archivio', '/video': 'Video', '/chi-siamo': 'Chi siamo', '/contatti': 'Contatti', '/calendario': 'Calendario gare' };
+const NOSTRO = 'eff-non-contare';
 const PERIODI = [[1, 'Oggi'], [7, '7 giorni'], [30, '30 giorni'], [365, '1 anno']];
 
 document.head.append(Object.assign(el('style'), { textContent: `
@@ -22,6 +23,7 @@ document.head.append(Object.assign(el('style'), { textContent: `
 .vis main{padding:20px 24px 32px}
 .vis .tot{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:0 0 24px}
 .vis .tot dt{color:#5c5c63;font-size:14px}.vis .tot dd{margin:0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.vis .nostro{display:flex;align-items:center;gap:10px;min-height:44px;margin:-8px 0 16px;cursor:pointer}.vis .nostro input{width:20px;height:20px;margin:0;accent-color:#17171a}
 .vis .per{display:flex;flex-wrap:wrap;gap:8px}
 .vis .per button{min-height:40px;padding:0 14px;border:1px solid #c9c9ce;border-radius:8px;background:#fff;color:#17171a}
 .vis .per [aria-pressed=true]{background:#17171a;border-color:#17171a;color:#fff}
@@ -81,12 +83,17 @@ function lista(tag, righe, max) {
   });
   return l;
 }
+function scelta() {
+  const l = el('label', 'nostro'), c = el('input'); c.type = 'checkbox'; c.checked = localStorage.getItem(NOSTRO) === '1';
+  c.onchange = () => localStorage.setItem(NOSTRO, c.checked ? '1' : '0');
+  l.append(c, 'Non contare le visite da questo dispositivo'); return l;
+}
 function mostra(d, tt) {
   const T = d.totali, tot = el('dl', 'tot');
   [['Oggi', T.oggi], ['Ieri', T.ieri], ['Ultimi 7 giorni', T.sette], ['Ultimi 30 giorni', T.trenta], ['Da sempre', T.sempre]].forEach(([k, n]) => { const g = el('div'); g.append(el('dt', '', k), el('dd', '', num(n))); tot.append(g); });
   const per = el('div', 'per');
   PERIODI.forEach(([g, n]) => { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', g === d.giorni); b.onclick = async () => { giorni = g; await carica(); corpo.querySelector('.per [aria-pressed=true]')?.focus(); }; per.append(b); });
-  corpo.replaceChildren(tot, per);
+  corpo.replaceChildren(tot, scelta(), per);
   if (locale) corpo.prepend(el('p', 'nota', 'Anteprima sul computer: questi numeri sono inventati, servono solo per la prova.'));
   if (!d.pagine.length) { corpo.append(el('p', 'nota', T.sempre ? 'Nessuna visualizzazione in questo periodo.' : 'Il contatore è acceso, ma non è ancora stata contata nessuna visualizzazione.')); return; }
 
@@ -118,5 +125,8 @@ function mostra(d, tt) {
 }
 apri.onclick = () => { corpo.replaceChildren(); box.showModal(); carica(); };
 // nascosto anche mentre si scrive una notizia, per non coprire i campi
-const controlla = () => { apri.hidden = !dentro() || /\/(new|entries)(\/|$|\?)/.test(location.hash); };
+const controlla = () => {
+  // chi entra nel pannello è della redazione: le sue visite non si contano, salvo scelta diversa
+  if (dentro() && localStorage.getItem(NOSTRO) === null) localStorage.setItem(NOSTRO, '1');
+  apri.hidden = !dentro() || /\/(new|entries)(\/|$|\?)/.test(location.hash); };
 controlla(); setInterval(controlla, 1500); addEventListener('hashchange', controlla);
