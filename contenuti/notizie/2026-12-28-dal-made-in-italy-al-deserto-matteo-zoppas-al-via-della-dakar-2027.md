@@ -3,7 +3,11 @@ titolo: 'Dal Made in Italy al deserto: Matteo Zoppas al via della Dakar 2027'
 data: 2026-12-28
 sport: enduro
 copertina: /img/notizie/zoppas.webp
-foto: []
+foto:
+  - /img/notizie/zoppas2.webp
+  - /img/notizie/zoppas4.webp
+  - /img/notizie/zoppas3.webp
+  - /img/notizie/zoppas5.webp
 ora: 2026-12-28T17:12:00.000Z
 pubblicata: true
 ---
