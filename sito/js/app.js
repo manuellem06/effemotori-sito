@@ -128,7 +128,7 @@ document.querySelectorAll('.tappa-img').forEach(b => b.addEventListener('click',
   document.body.appendChild(lb);
 }));
 
-// Contatore delle visualizzazioni: dice quale pagina è aperta, da quale sito si arriva e se la notizia viene letta (niente cookie)
+// Contatore delle visualizzazioni: dice solo quale pagina è aperta e da quale sito si arriva (niente cookie)
 (() => {
   if (document.querySelector('meta[name="robots"][content^="noindex"]')) return;
   // i dispositivi della redazione non si contano: segnati entrando nel pannello, oppure aprendo effemotori.net/?noncontare
@@ -141,25 +141,14 @@ document.querySelectorAll('.tappa-img').forEach(b => b.addEventListener('click',
     if (localStorage.getItem('eff-non-contare') === '1') return;
   } catch {}
   let fatto = false;
-  const invia = d => fetch('/api/visite', { method: 'POST', body: JSON.stringify({ p: location.pathname, ...d }), keepalive: true }).catch(() => {});
   const conta = () => {
     if (fatto || document.visibilityState !== 'visible') return;
     fatto = true;
     let r = '';
     try { r = new URL(document.referrer).hostname; } catch {}
     if (!r && /[?&]fbclid=/.test(location.search)) r = 'facebook.com';
-    invia({ r });
+    fetch('/api/visite', { method: 'POST', body: JSON.stringify({ p: location.pathname, r }), keepalive: true }).catch(() => {});
   };
   conta();
   document.addEventListener('visibilitychange', conta);
-  // notizia letta: almeno 10 secondi sullo schermo e arrivati alla fine del testo
-  const fine = document.querySelector('.art-nav');
-  if (!fine) return;
-  let secondi = 0, inFondo = false;
-  const orologio = setInterval(() => {
-    if (document.visibilityState !== 'visible') return;
-    if (fine.getBoundingClientRect().top < innerHeight) inFondo = true;
-    if (++secondi === 10) invia({ e: 'resta' });
-    if (secondi >= 10 && inFondo) { invia({ e: 'fine' }); clearInterval(orologio); }
-  }, 1000);
 })();
