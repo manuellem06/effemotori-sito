@@ -376,7 +376,7 @@ function paginaSport(s) {
   // foto fissa in testata, scelta per ogni sport (tools/foto-sport.js)
   const foto = `img/sport/${s.id}.webp`, haFoto = fs.existsSync(path.join(OUT, foto));
   return head({ titolo: s.nome, descrizione: `Tutte le notizie di ${s.nome} in Friuli Venezia Giulia`, url: `/sport/${s.id}.html` }) + header(s.id) + `
-<section class="page-head dark cut-bottom s-${s.id}${haFoto ? ' con-foto' : ''}">${haFoto ? `<img class="ph-foto" src="/${foto}?v=${versione(foto)}" alt="" fetchpriority="high">` : ''}<span class="taglio basso"></span><div class="wrap"><span class="kicker">Motorsport FVG</span><h1>${esc(s.nome)}</h1><p>${lista.length} articoli dal 2012 a oggi</p></div></section>
+<section class="page-head dark cut-bottom s-${s.id}${haFoto ? ' con-foto' : ''}">${haFoto ? `<img class="ph-foto" src="/${foto}?v=${versione(foto)}" alt="" fetchpriority="high">` : ''}<span class="taglio basso"></span><div class="wrap"><h1>${esc(s.nome)}</h1><p>${lista.length} articoli dal 2012 a oggi</p></div></section>
 <section class="wrap sec">
   <div class="filters"><input type="search" class="q" placeholder="Cerca in ${esc(s.nome)}… (pilota, gara, località)"><select class="anno"><option value="">Tutti gli anni</option></select></div>
   <div class="grid lista" data-src="/data/sport-${s.id}.json"></div>
