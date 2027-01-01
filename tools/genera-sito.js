@@ -105,7 +105,7 @@ function header(attivo = '') {
   return `
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span class="onair"><span class="dot"></span> In onda su <b>Telefriuli</b> canale ${cfg.canale} · ${cfg.orari.map(o => `${o.giorno.slice(0, 3)} ${o.ora}`).join(' · ')}</span>
+    <span class="onair"><span class="dot"></span> <span class="largo">In onda su</span> <b>Telefriuli</b> canale ${cfg.canale} <span class="largo">· ${cfg.orari.map(o => `${o.giorno.slice(0, 3)} ${o.ora}`).join(' · ')}</span><span class="stretto">· ${cfg.orari[0].giorno} ${cfg.orari[0].ora}</span></span>
     <span class="topsocial">
       <a href="${s.facebook.url}" target="_blank" rel="noopener" aria-label="Facebook">${ICON.facebook}</a>
       <a href="${s.instagram.url}" target="_blank" rel="noopener" aria-label="Instagram">${ICON.instagram}</a>

@@ -262,6 +262,7 @@ body.scrolled .sport-strip a{padding-block:6px}
 .art-body img{height:auto;width:auto;max-height:640px;margin:22px auto;border-radius:10px;cursor:zoom-in}
 .art-body h3{font-size:26px;margin:1.4em 0 .4em;text-transform:uppercase}
 .art-body a{color:var(--red);text-decoration:underline}
+.art-body iframe,.art-body video,.art-body embed,.art-body object{max-width:100%}
 .art-body table{display:block;overflow-x:auto;border-collapse:collapse;width:100%;font-size:15px}
 .art-body td,.art-body th{border:1px solid #ddd;padding:6px 8px}
 .art-nav{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:22px;border-top:1px solid #e3e3e0}
@@ -377,7 +378,7 @@ body.scrolled .sport-strip a{padding-block:6px}
 }
 @media (max-width:560px){
   .sec-head{flex-wrap:wrap;align-items:baseline}
-  .sec-head h2{font-size:23px;white-space:nowrap}
+  .sec-head h2{font-size:23px;max-width:100%}
 }
 
 /* foto dello slider: sfumano nel nero verso destra */
@@ -660,6 +661,18 @@ body.scrolled .site-header{margin-bottom:28px}
 .art-top:not(:has(+ .art-cover)){padding-bottom:calc(var(--fade) + 24px)}
 @media (max-width:860px){.art-top{padding-bottom:calc(var(--fade) + 100px)}.art-cover{margin-top:calc(-84px - var(--fade))}}
 
+/* notizia grande in home: la foto riempie tutta l'altezza, senza spazio bianco sotto */
+.news-grid .card.big .card-img{flex:1 1 auto;min-height:0}
+.news-grid .card.big .card-img img{position:absolute;inset:0}
+@media (min-width:561px){.news-grid .card.big .card-img{aspect-ratio:auto;min-height:300px}}
+/* video in evidenza: le due colonne finiscono alla stessa altezza */
+@media (min-width:981px){
+  .vfeat{grid-template-columns:2.75fr 1fr;align-items:stretch}
+  .vfeat .vcard.big{display:flex;flex-direction:column}
+  .vfeat .vcard.big .vthumb{flex:1 1 auto}
+  .vside{align-content:space-between}
+}
+
 /* pagine sport: fascia stretta con foto fissa a destra (tools/foto-sport.js); --su = quale altezza della foto si vede */
 .page-head.con-foto{display:flex;align-items:center;min-height:clamp(230px,19vw,320px);padding-top:18px;padding-bottom:calc(var(--fade)*.6 + 14px)}
 .page-head.con-foto .wrap{position:relative;z-index:2;width:100%}
@@ -691,7 +704,30 @@ body.scrolled .site-header{margin-bottom:28px}
   .con-foto.s-enduro{--su:40%}
 }
 
+/* orari TV in alto: sul telefono solo la prima visione, così non si taglia */
+.onair .stretto{display:none}
+@media (max-width:700px){.onair .largo{display:none}.onair .stretto{display:inline}}
+
+/* telefono: prima notizia grande, le altre compatte con la foto a sinistra */
+@media (max-width:560px){
+  .news-grid,.grid{gap:12px}
+  .card:not(.big){position:relative;flex-direction:row;min-height:124px}
+  .card:not(.big) .card-img{position:static;flex:0 0 122px;aspect-ratio:auto}
+  .card:not(.big) .card-img img{position:absolute;left:0;top:0;width:122px;height:100%}
+  .card:not(.big):hover .card-img img{transform:none}
+  .card:not(.big) .card-img .badge{left:138px;top:12px;font-size:11px;padding:2px 8px}
+  .card:not(.big) .card-body{flex:1;padding:38px 14px 12px 14px}
+  .card:not(.big) .card-body h3{margin:2px 0 0;font-size:17px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .card:not(.big) .card-body p{display:none}
+  .card:not(.big) .card-body h3{text-wrap:wrap}
+  .card:not(.big) .meta{font-size:12.5px;white-space:nowrap}
+  .card:not(.big) .lettura,.card:not(.big) .meta time::after{display:none}
+}
+
+/* spazi: titoli staccati dai video sopra, testo staccato dal taglio, orari dei contatti a tutta larghezza */
+.vgrid + .sec-head,.vfeat + .grp{margin-top:44px}
 .tv-band.cut-top{padding-top:calc(var(--fade) + 34px)}
+.cbox.dark .orari li{max-width:none}
 
 /* slider: il testo arriva fino alla foto; se la foto è stretta (verticale) ha più spazio verso destra */
 @media (min-width:861px){
