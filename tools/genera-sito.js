@@ -2,6 +2,7 @@
 // Uso: node tools/genera-sito.js
 const fs = require('fs');
 const path = require('path');
+const misure = require('./misure');
 const { SEZIONI, classifica } = require('./sport');
 const notizie = require('./notizie');
 const miniature = require('./miniature');
@@ -326,7 +327,7 @@ function home() {
   return head({ url: '/', datiStrutturati: `<script type="application/ld+json">${JSON.stringify(org)}</script>` }) + header('home') + `
 <section class="slider dark cut-bottom" aria-label="Notizie in evidenza"><span class="taglio basso"></span>
   <div class="sl-stage">${slide.map((a, i) => `
-  <a class="slide${i === 0 ? ' on' : ''}" href="/articolo/${a.id}.html">
+  <a class="slide${i === 0 ? ' on' : ''}"${forma(a)} href="/articolo/${a.id}.html">
     <img class="sl-img" src="${esc(fotoGrande(a))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
     <div class="slide-txt wrap"><span class="badge s-${a.s}">${esc(nomeSport(a.s))}</span><h1>${esc(a.t)}</h1><p>${esc(a.x)}</p><time>${dataIt(a.d)}</time></div>
   </a>`).join('')}
@@ -372,8 +373,10 @@ ${bloccoSocial()}
 function paginaSport(s) {
   const lista = indice.filter(a => tags(a).includes(s.id));
   write(`data/sport-${s.id}.json`, JSON.stringify(lista));
+  // foto fissa in testata, scelta per ogni sport (tools/foto-sport.js)
+  const foto = `img/sport/${s.id}.webp`, haFoto = fs.existsSync(path.join(OUT, foto));
   return head({ titolo: s.nome, descrizione: `Tutte le notizie di ${s.nome} in Friuli Venezia Giulia`, url: `/sport/${s.id}.html` }) + header(s.id) + `
-<section class="page-head dark cut-bottom s-${s.id}"><span class="taglio basso"></span><div class="wrap"><span class="kicker">Motorsport FVG</span><h1>${esc(s.nome)}</h1><p>${lista.length} articoli dal 2012 a oggi</p></div></section>
+<section class="page-head dark cut-bottom s-${s.id}${haFoto ? ' con-foto' : ''}">${haFoto ? `<img class="ph-foto" src="/${foto}?v=${versione(foto)}" alt="" fetchpriority="high">` : ''}<span class="taglio basso"></span><div class="wrap"><span class="kicker">Motorsport FVG</span><h1>${esc(s.nome)}</h1><p>${lista.length} articoli dal 2012 a oggi</p></div></section>
 <section class="wrap sec">
   <div class="filters"><input type="search" class="q" placeholder="Cerca in ${esc(s.nome)}… (pilota, gara, località)"><select class="anno"><option value="">Tutti gli anni</option></select></div>
   <div class="grid lista" data-src="/data/sport-${s.id}.json"></div>
@@ -495,6 +498,12 @@ function articolo(a, i) {
 </article>
 ${vicini.length ? `<section class="wrap sec">${sezioneTitolo('Altre notizie di ' + esc(nomeSport(a.s)), `/sport/${a.s}.html`, 'Vedi tutte')}<div class="grid g4">${vicini.map(x => card(x)).join('')}</div></section>` : ''}
 ` + footer();
+}
+
+// slider: larghezza/altezza della foto, così con quelle verticali il testo si allarga verso destra
+function forma(a) {
+  const f = fotoGrande(a), m = f && !/^https?:/.test(f) ? misure(path.join(OUT, decodeURI(f))) : null;
+  return m ? `${m.w / m.h < 1.2 ? ' data-stretta' : ''} style="--forma:${(m.w / m.h).toFixed(3)}"` : '';
 }
 
 function fotoGrande(a) {

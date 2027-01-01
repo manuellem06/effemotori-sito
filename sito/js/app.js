@@ -106,7 +106,8 @@ document.querySelectorAll('.vcard[data-yt] .vthumb').forEach(b => b.addEventList
 }));
 
 // Intestazione compatta quando si scorre
-const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 120);
+// si stringe dopo 120 e si riallarga solo sotto 60: con una soglia sola, fermandosi lì vicino, vibrava
+const onScroll = () => document.body.classList.toggle('scrolled', scrollY > (document.body.classList.contains('scrolled') ? 60 : 120));
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // Foto degli articoli a schermo intero

@@ -630,3 +630,73 @@ body.scrolled .sport-strip a{padding-block:6px}
 .cerca-404 input{flex:1;min-width:0;flex-basis:240px;font:inherit;font-size:16.5px;padding:12px 14px;border:1px solid #d5d5d1;border-radius:8px;background:#fff;color:var(--text)}
 .cerca-404 .btn{margin-top:0}
 .torna-home{margin:0}
+
+/* =========================================================
+   RITOCCHI GRAFICI (dicembre 2026)
+   ========================================================= */
+/* barra in alto: quando si stringe, il margine sotto compensa, così la pagina non si sposta e non vibra */
+.site-header{margin-bottom:0;transition:margin-bottom .25s}
+body.scrolled .site-header{margin-bottom:28px}
+@media (max-width:860px){body.scrolled .site-header{margin-bottom:16px}}
+
+/* tra nero e chiaro: taglio netto in diagonale con una banda arancione, larga a sinistra (--banda) e sottile a destra */
+:root,.page-head{--fade:clamp(30px,5vw,84px);--banda:clamp(13px,1.9vw,32px)}
+.taglio.alto,.taglio.basso{background:none}
+.taglio.basso{bottom:-1px}.taglio.alto{top:-1px}
+.taglio::before,.taglio::after{content:"";position:absolute;inset:0}
+.taglio::before{background:var(--red);clip-path:polygon(-2px calc(100% - var(--banda)),calc(100% + 2px) 0,calc(100% + 2px) 6px,-2px 100%)}
+.taglio::after{background:var(--paper)}
+.taglio.basso::after{bottom:-3px;clip-path:polygon(-2px calc(100% - 4px),calc(100% + 2px) 5px,calc(100% + 2px) 100%,-2px 100%)}
+.taglio.alto::after{clip-path:polygon(-2px -2px,calc(100% + 2px) -2px,calc(100% + 2px) 1px,-2px calc(100% - var(--banda) + 1px))}
+.slider.cut-bottom{padding-bottom:calc(var(--fade) + 26px)}
+.page-head.cut-bottom{padding-bottom:calc(var(--fade) + 30px)}
+.tv-band.cut-bottom{padding-bottom:calc(var(--fade) + 30px)}
+.site-footer.cut-top{padding-top:calc(var(--fade) + 40px)}
+/* articolo: stesso taglio, dietro la foto di copertina */
+.art-top{padding-bottom:calc(var(--fade) + 150px)}
+.art-top::after{height:var(--fade);bottom:-1px;background:var(--red);clip-path:polygon(-2px calc(100% - var(--banda)),calc(100% + 2px) 0,calc(100% + 2px) 6px,-2px 100%)}
+.art-top::before{content:"";position:absolute;inset:auto 0 -1px;height:var(--fade);z-index:1;background:#fff;clip-path:polygon(-2px calc(100% - 1px),calc(100% + 2px) 5px,calc(100% + 2px) calc(100% + 2px),-2px calc(100% + 2px))}
+.art-cover{margin-top:calc(-120px - var(--fade))}
+.art-top:not(:has(+ .art-cover)){padding-bottom:calc(var(--fade) + 24px)}
+@media (max-width:860px){.art-top{padding-bottom:calc(var(--fade) + 100px)}.art-cover{margin-top:calc(-84px - var(--fade))}}
+
+/* pagine sport: fascia stretta con foto fissa a destra (tools/foto-sport.js); --su = quale altezza della foto si vede */
+.page-head.con-foto{display:flex;align-items:center;min-height:clamp(230px,19vw,320px);padding-top:18px;padding-bottom:calc(var(--fade)*.6 + 14px)}
+.page-head.con-foto .wrap{position:relative;z-index:2;width:100%}
+.ph-foto{position:absolute;top:0;right:0;height:calc(100% - var(--fade)*.3);width:54%;object-fit:cover;object-position:50% var(--su,50%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+.con-foto h1,.con-foto p,.con-foto .kicker{text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.con-foto h1{max-width:min(50%,640px);font-size:clamp(34px,4vw,56px)}
+.page-head.con-foto p{color:#e2e2e6}
+.con-foto.s-rally{--su:79%}
+.con-foto.s-enduro{--su:52%}
+.con-foto.s-salita{--su:81%}
+.con-foto.s-pista{--su:85%}
+.con-foto.s-motocross{--su:28%}
+.con-foto.s-offroad{--su:77%}
+.con-foto.s-speedway{--su:50%}
+.con-foto.s-kart{--su:34%}
+.con-foto.s-formula-driver{--su:50%}
+.con-foto.s-moto-pista{--su:32%}
+.con-foto.s-trial{--su:45%}
+.con-foto.s-storiche{--su:60%}
+.con-foto.s-eventi{--su:45%}
+/* foto più alte che larghe: riquadro più stretto, così moto e kart si vedono di più */
+@media (min-width:861px){.s-enduro .ph-foto{width:40%}.s-trial .ph-foto{width:46%}.s-kart .ph-foto{width:40%}.s-salita .ph-foto{width:50%}}
+@media (max-width:860px){
+  .page-head.con-foto{display:block;min-height:0;padding-top:0}
+  .ph-foto{position:static;width:100%;height:auto;aspect-ratio:5/2;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .page-head.con-foto .wrap{margin-top:-20px}
+  .con-foto h1{max-width:none}
+  .con-foto.s-enduro{--su:40%}
+}
+
+.tv-band.cut-top{padding-top:calc(var(--fade) + 34px)}
+
+/* slider: il testo arriva fino alla foto; se la foto è stretta (verticale) ha più spazio verso destra */
+@media (min-width:861px){
+  .slide-txt{max-width:min(960px,calc(100vw - min(56vw,clamp(380px,38vw,600px)*var(--forma,1.5)) - var(--sl-ml) - 48px))}
+  .slide[data-stretta] .slide-txt{max-width:min(1040px,calc(100vw - clamp(380px,38vw,600px)*var(--forma) - var(--sl-ml) - 14px))}
+  .slide[data-stretta] h1{font-size:clamp(25px,2.5vw,40px)}
+  .slide[data-stretta] p{max-width:94%}
+}
